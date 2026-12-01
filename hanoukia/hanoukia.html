@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חנוכייה</title>
+<meta name="description" content="Une hanoukia qui s'allume chaque soir de Hanouka.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="חנוכייה">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<style>
+  :root {
+    --fond: #000;
+    --or: #e8c26a;
+    --or-doux: #b89548;
+    --texte: #f3e6c8;
+    --texte-2: #a8987a;
+    --bouton: rgba(255, 214, 140, .08);
+    --bouton-bord: rgba(232, 194, 106, .35);
+    --hebreu: "Taamey Frank CLM", "Frank Ruhl Libre", "Times New Roman", "Arial Hebrew", serif;
+    --latin: -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--fond); }
+  body {
+    color: var(--texte);
+    font-family: var(--hebreu);
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100%;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+  }
+  .fr { font-family: var(--latin); direction: ltr; unicode-bidi: isolate; }
+
+  header { text-align: center; margin-top: 18px; transition: opacity .8s; }
+  h1 { margin: 0; font-weight: 400; font-size: clamp(26px, 6vw, 40px); color: var(--or); letter-spacing: .02em; }
+  .date-he { font-size: 18px; color: var(--texte-2); margin-top: 2px; }
+
+  #scene {
+    position: relative; width: 100%; max-width: 900px;
+    flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+    min-height: 260px; cursor: pointer;
+  }
+  #halo {
+    position: absolute; left: 50%; top: 42%;
+    width: 150vmin; height: 150vmin; max-width: 1400px; max-height: 1400px;
+    transform: translate(-50%, -50%) scale(var(--echelle, .5));
+    background: radial-gradient(circle, rgba(255, 196, 110, .34) 0%, rgba(255, 150, 50, .13) 30%, rgba(255, 120, 30, .04) 52%, transparent 68%);
+    opacity: var(--force, 0);
+    transition: opacity 2.4s ease, transform 2.4s ease;
+    pointer-events: none;
+  }
+  svg#hanoukia { position: relative; width: 100%; height: auto; max-height: 62vh; overflow: visible; }
+
+  .flamme { opacity: 0; transform: scale(.15); transform-box: fill-box; transform-origin: 50% 100%;
+            transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, 1.4, .4, 1); }
+  .flamme.on { opacity: 1; transform: scale(1); }
+  .vacille { transform-box: fill-box; transform-origin: 50% 100%; animation: vacille 2.2s ease-in-out infinite alternate; }
+  @keyframes vacille {
+    0%   { transform: scale(1, 1) skewX(0deg); }
+    20%  { transform: scale(.96, 1.05) skewX(1.5deg); }
+    45%  { transform: scale(1.03, .95) skewX(-1deg); }
+    70%  { transform: scale(.98, 1.07) skewX(2deg); }
+    100% { transform: scale(1.02, .98) skewX(-1.5deg); }
+  }
+  .lueur { opacity: 0; transition: opacity 2s ease; }
+  .lueur.on { opacity: 1; animation: respire 3.4s ease-in-out infinite alternate; }
+  @keyframes respire { from { opacity: .85; } to { opacity: 1; } }
+  .cire-haut { opacity: 0; transition: opacity 2s; }
+  .cire-haut.on { opacity: 1; }
+  #etincelle { opacity: 0; transition: transform .85s ease-in-out, opacity .3s; }
+
+  #infos { text-align: center; min-height: 92px; margin: 4px 0 10px; transition: opacity .8s; }
+  #ligne-he { font-size: clamp(22px, 5vw, 30px); color: var(--texte); }
+  #ligne-fr { font-size: 15px; color: var(--texte-2); margin-top: 4px; }
+  #note { font-size: 15px; color: var(--or-doux); margin-top: 8px; }
+  #note .fr { display: block; font-size: 13px; margin-top: 2px; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; transition: opacity .8s; }
+  button {
+    font: inherit; color: var(--texte); background: var(--bouton);
+    border: 1px solid var(--bouton-bord); border-radius: 999px;
+    padding: 9px 16px; font-size: 17px; cursor: pointer;
+  }
+  button .fr { font-size: 12px; color: var(--texte-2); margin: 0 8px 0 0; }
+  button:active { background: rgba(255, 214, 140, .2); }
+  button:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+
+  body.calme header, body.calme #infos, body.calme nav { opacity: 0; pointer-events: none; }
+
+  #bandeau-essai { position: fixed; top: env(safe-area-inset-top); left: 0; right: 0; z-index: 20; text-align: center;
+                   background: #5a1a1a; color: #ffe; font-size: 13px; padding: 4px 8px; }
+  #soirs { display: none; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+  #soirs.ouvert { display: flex; }
+  #soirs button { min-width: 44px; padding: 8px 12px; }
+  #soirs button.actif { border-color: var(--or); color: var(--or); }
+
+  .panneau {
+    position: fixed; inset: 0; background: #000;
+    display: none; overflow-y: auto; z-index: 10;
+    padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 20px);
+  }
+  .panneau.ouvert { display: block; }
+  .panneau .contenu { max-width: 640px; margin: 0 auto; }
+  .panneau h2 { color: var(--or); font-weight: 400; font-size: 26px; text-align: center; margin: 8px 0 18px; }
+  .panneau h2 .fr { display: block; font-size: 14px; color: var(--texte-2); margin-top: 2px; }
+  .beracha { font-size: clamp(22px, 5vw, 28px); line-height: 1.75; margin: 0 0 22px; text-align: center; }
+  .beracha small { display: block; font-size: 15px; color: var(--or-doux); }
+  .poeme { font-size: clamp(21px, 4.6vw, 26px); line-height: 1.9; text-align: center; margin: 6px 0 20px; }
+  .separe { border: 0; border-top: 1px solid rgba(232, 194, 106, .25); margin: 26px auto; width: 50%; }
+  .fermer { display: block; margin: 10px auto 0; }
+  .aide { direction: ltr; text-align: left; font-family: var(--latin); font-size: 16px; line-height: 1.55; color: var(--texte); }
+  .aide h3 { color: var(--or); font-weight: 600; font-size: 16px; margin: 18px 0 6px; }
+  .aide ol { padding-left: 22px; margin: 0; }
+  .aide .lien { word-break: break-all; color: var(--or); }
+  .aide button { font-family: var(--latin); font-size: 15px; margin: 4px 6px 4px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>חֲנֻכָּה שָׂמֵחַ</h1>
+  <div class="date-he" id="date-he"></div>
+</header>
+
+<div id="scene" title="Toucher pour cacher ou montrer les textes">
+  <div id="halo"></div>
+  <svg id="hanoukia" viewBox="0 0 900 600" role="img" aria-label="Hanoukia">
+    <defs>
+      <linearGradient id="gOr" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f6dc93"/>
+        <stop offset=".45" stop-color="#c9a04a"/>
+        <stop offset="1" stop-color="#7d5a1e"/>
+      </linearGradient>
+      <linearGradient id="gCire" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#d9ccb4"/>
+        <stop offset=".45" stop-color="#fbf4e4"/>
+        <stop offset="1" stop-color="#b9a98d"/>
+      </linearGradient>
+      <linearGradient id="gCireHaut" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="gFlamme" cx=".5" cy=".78" r=".62">
+        <stop offset="0" stop-color="#fffbe8"/>
+        <stop offset=".28" stop-color="#ffe9a0"/>
+        <stop offset=".62" stop-color="#ffab3c"/>
+        <stop offset="1" stop-color="#ff6a14" stop-opacity=".15"/>
+      </radialGradient>
+      <radialGradient id="gCoeur" cx=".5" cy=".7" r=".6">
+        <stop offset="0" stop-color="#cfe6ff" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#6fa8ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="gLueur">
+        <stop offset="0" stop-color="#ffd890" stop-opacity=".55"/>
+        <stop offset=".35" stop-color="#ffb04a" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#ff8a20" stop-opacity="0"/>
+      </radialGradient>
+      <path id="formeFlamme" d="M0,0 C-12,-5 -13,-24 -1,-50 C1,-54 1,-54 1,-50 C13,-24 12,-5 0,0 Z"/>
+    </defs>
+    <g id="couche-lueurs"></g>
+    <g id="corps"></g>
+    <g id="couche-bougies"></g>
+    <g id="couche-flammes"></g>
+    <g id="etincelle"><circle r="7" fill="url(#gFlamme)"/><circle r="16" fill="url(#gLueur)"/></g>
+  </svg>
+</div>
+
+<div id="infos">
+  <div id="ligne-he"></div>
+  <div id="ligne-fr" class="fr"></div>
+  <div id="note"></div>
+</div>
+
+<div id="soirs"></div>
+
+<nav>
+  <button id="b-brachot">בְּרָכוֹת<span class="fr">Bénédictions</span></button>
+  <button id="b-soirs">לֵילוֹת<span class="fr">Les soirs</span></button>
+  <button id="b-rallumer" aria-label="Rallumer">↻<span class="fr">Rallumer</span></button>
+  <button id="b-installer">הַתְקָנָה<span class="fr">Installer</span></button>
+</nav>
+
+<section class="panneau" id="p-brachot" aria-label="Bénédictions">
+  <div class="contenu" id="brachot-contenu"></div>
+  <button class="fermer" data-ferme="p-brachot">סְגִירָה<span class="fr">Fermer</span></button>
+</section>
+
+<section class="panneau" id="p-installer" aria-label="Installer">
+  <div class="contenu">
+    <h2>הַתְקָנָה<span class="fr">Installer l'application</span></h2>
+    <div class="aide">
+      <p>Une fois installée, la hanoukia s'ouvre comme une application, en plein écran, et marche <b>sans Internet</b>.</p>
+      <div id="zone-installer-direct"></div>
+      <h3>iPhone et iPad</h3>
+      <ol>
+        <li>Ouvrez cette page dans <b>Safari</b>.</li>
+        <li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li>
+        <li>Choisissez <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.</li>
+      </ol>
+      <h3>Téléphone ou tablette Android</h3>
+      <ol>
+        <li>Ouvrez cette page dans <b>Chrome</b>.</li>
+        <li>Touchez le menu <b>⋮</b> en haut à droite.</li>
+        <li>Choisissez <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.</li>
+      </ol>
+      <h3>Ordinateur</h3>
+      <ol>
+        <li><b>Chrome ou Edge</b> : cliquez sur l'icône d'installation à droite de la barre d'adresse.</li>
+        <li><b>Safari sur Mac</b> : menu <b>Fichier › Ajouter au Dock</b>.</li>
+      </ol>
+      <h3>L'offrir à quelqu'un</h3>
+      <p>Envoyez simplement l'adresse de cette page :</p>
+      <p class="lien" id="adresse"></p>
+      <button id="b-partager">Partager le lien</button>
+      <button id="b-copier">Copier le lien</button>
+      <span id="copie-ok" style="color:var(--or-doux)"></span>
+    </div>
+  </div>
+  <button class="fermer" data-ferme="p-installer">סְגִירָה<span class="fr">Fermer</span></button>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 1. Dessin de la hanoukia ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var X = [90, 180, 270, 360, 540, 630, 720, 810];   // de gauche à droite
+  var CENTRE = 450, HAUT_COUPE = 300, HAUT_CHAMACH = 205, HAUTEUR_BOUGIE = 104;
+
+  function el(nom, attrs, parent) {
+    var e = document.createElementNS(NS, nom);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var corps = document.getElementById('corps');
+  var couchesLueur = document.getElementById('couche-lueurs');
+  var coucheBougies = document.getElementById('couche-bougies');
+  var coucheFlammes = document.getElementById('couche-flammes');
+
+  // bras : demi-ellipses concentriques
+  [90, 180, 270, 360].forEach(function (r) {
+    el('path', {
+      d: 'M' + (CENTRE - r) + ',' + HAUT_COUPE + ' A' + r + ',' + (r * .5) + ' 0 0 0 ' + (CENTRE + r) + ',' + HAUT_COUPE,
+      fill: 'none', stroke: 'url(#gOr)', 'stroke-width': 9, 'stroke-linecap': 'round'
+    }, corps);
+  });
+  // tige
+  el('rect', { x: CENTRE - 8, y: HAUT_CHAMACH, width: 16, height: 300, rx: 6, fill: 'url(#gOr)' }, corps);
+  [345, 410, 470].forEach(function (y) {
+    el('ellipse', { cx: CENTRE, cy: y, rx: 15, ry: 8, fill: 'url(#gOr)' }, corps);
+  });
+  // pied
+  el('path', { d: 'M' + (CENTRE - 22) + ',500 L' + (CENTRE + 22) + ',500 L' + (CENTRE + 70) + ',548 L' + (CENTRE - 70) + ',548 Z', fill: 'url(#gOr)' }, corps);
+  el('rect', { x: CENTRE - 96, y: 546, width: 192, height: 14, rx: 7, fill: 'url(#gOr)' }, corps);
+
+  function coupe(x, y) {
+    el('path', { d: 'M' + (x - 19) + ',' + (y - 6) + ' L' + (x + 19) + ',' + (y - 6) + ' L' + (x + 12) + ',' + (y + 8) + ' L' + (x - 12) + ',' + (y + 8) + ' Z', fill: 'url(#gOr)' }, corps);
+  }
+
+  function bougie(x, yCoupe, h) {
+    var yHaut = yCoupe - 6 - h;
+    var lueur = el('circle', { cx: x, cy: yHaut - 26, r: 120, fill: 'url(#gLueur)', 'class': 'lueur' }, couchesLueur);
+    el('rect', { x: x - 10, y: yHaut, width: 20, height: h, rx: 3, fill: 'url(#gCire)' }, coucheBougies);
+    var haut = el('rect', { x: x - 10, y: yHaut, width: 20, height: 26, rx: 3, fill: 'url(#gCireHaut)', 'class': 'cire-haut' }, coucheBougies);
+    el('line', { x1: x, y1: yHaut, x2: x, y2: yHaut - 8, stroke: '#2a2118', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, coucheBougies);
+    var pos = el('g', { transform: 'translate(' + x + ',' + (yHaut - 3) + ')' }, coucheFlammes);
+    var flamme = el('g', { 'class': 'flamme' }, pos);
+    var vac = el('g', { 'class': 'vacille' }, flamme);
+    vac.style.animationDelay = (-Math.random() * 2.2).toFixed(2) + 's';
+    vac.style.animationDuration = (1.8 + Math.random() * .9).toFixed(2) + 's';
+    el('use', { href: '#formeFlamme', fill: 'url(#gFlamme)' }, vac);
+    el('ellipse', { cx: 0, cy: -9, rx: 4.5, ry: 8, fill: 'url(#gCoeur)' }, vac);
+    return { x: x, y: yHaut - 30, flamme: flamme, lueur: lueur, haut: haut };
+  }
+
+  var bougies = X.map(function (x) { coupe(x, HAUT_COUPE); return bougie(x, HAUT_COUPE, HAUTEUR_BOUGIE); });
+  coupe(CENTRE, HAUT_CHAMACH);
+  var chamach = bougie(CENTRE, HAUT_CHAMACH, HAUTEUR_BOUGIE);
+
+  /* ---------- 2. Allumage ---------- */
+  var halo = document.getElementById('halo');
+  var etincelle = document.getElementById('etincelle');
+  var minuteries = [];
+
+  function allume(b, oui) {
+    b.flamme.classList.toggle('on', oui);
+    b.lueur.classList.toggle('on', oui);
+    b.haut.classList.toggle('on', oui);
+  }
+  function lumiere(n, chamachAllume) {
+    var total = n + (chamachAllume ? 1 : 0);
+    halo.style.setProperty('--force', total ? (0.35 + 0.65 * total / 9).toFixed(2) : 0);
+    halo.style.setProperty('--echelle', (0.45 + 0.6 * total / 9).toFixed(2));
+  }
+  function arrete() { minuteries.forEach(clearTimeout); minuteries = []; etincelle.style.opacity = 0; }
+  function plus(ms, f) { minuteries.push(setTimeout(f, ms)); }
+  function deplace(b) { etincelle.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px)'; }
+
+  // n bougies : les n bougies de droite ; on allume la plus à gauche d'abord
+  function montre(n, anime) {
+    arrete();
+    bougies.forEach(function (b) { allume(b, false); });
+    allume(chamach, false);
+    lumiere(0, false);
+    if (!n) return;
+    var ordre = [];
+    for (var i = 8 - n; i < 8; i++) ordre.push(bougies[i]);
+    if (!anime) {
+      allume(chamach, true);
+      ordre.forEach(function (b) { allume(b, true); });
+      lumiere(n, true);
+      return;
+    }
+    var t = 700;
+    plus(t, function () { allume(chamach, true); lumiere(0, true); });
+    t += 1500;
+    ordre.forEach(function (b, k) {
+      plus(t, function () {
+        etincelle.style.transition = 'none';
+        deplace(chamach);
+        etincelle.getBoundingClientRect();
+        etincelle.style.transition = '';
+        etincelle.style.opacity = 1;
+        deplace(b);
+      });
+      plus(t + 900, function () { allume(b, true); lumiere(k + 1, true); etincelle.style.opacity = 0; });
+      t += 1700;
+    });
+  }
+
+  /* ---------- 3. Calendrier ---------- */
+  var params = new URLSearchParams(location.search);
+  var decalage = 0;                          // ?date=2026-12-06T18:00 pour essayer
+  if (params.get('date')) {
+    var cible = new Date(params.get('date'));
+    if (!isNaN(cible)) {
+      decalage = cible - Date.now();
+      var bandeau = document.createElement('div');
+      bandeau.id = 'bandeau-essai';
+      bandeau.className = 'fr';
+      bandeau.textContent = 'ESSAI : date simulée le ' + cible.toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      document.body.insertBefore(bandeau, document.body.firstChild);
+    }
+  }
+  function maintenant() { return new Date(Date.now() + decalage); }
+  function jour(d, k) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (k || 0)); }
+
+  var fmtHeb = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
+  function heb(d) {
+    var r = {};
+    fmtHeb.formatToParts(d).forEach(function (p) { if (p.type === 'day' || p.type === 'month' || p.type === 'year') r[p.type] = p.value; });
+    return { jour: parseInt(r.day, 10), mois: r.month, an: parseInt(r.year, 10) };
+  }
+  function est25Kislev(d) { var h = heb(d); return h.mois === 'Kislev' && h.jour === 25; }
+
+  // numéro du soir de Hanouka qui commence le soir du jour civil « veille » (0 si aucun)
+  function soirDe(veille) {
+    for (var k = 0; k < 8; k++) if (est25Kislev(jour(veille, 1 - k))) return k + 1;
+    return 0;
+  }
+  // heure d'allumage : vendredi plus tôt (avant Shabbat), samedi après la sortie du Shabbat
+  function heureAllumage(d) {
+    var j = d.getDay();
+    if (j === 5) return [15, 30];
+    if (j === 6) return [18, 0];
+    return [17, 0];
+  }
+  function momentAllumage(d) { var h = heureAllumage(d); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h[0], h[1]); }
+  function hhmm(d) { var h = heureAllumage(d); return h[0] + ':' + (h[1] < 10 ? '0' : '') + h[1]; }
+  function heureFr(d) { var h = heureAllumage(d); return h[0] + ' h' + (h[1] ? ' ' + h[1] : ''); }
+  function prochainPremierSoir(depuis) {
+    for (var k = 0; k < 400; k++) { var d = jour(depuis, k); if (est25Kislev(jour(d, 1))) return d; }
+    return null;
+  }
+
+  var GEM = [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']];
+  function gematria(n) {
+    var s = '';
+    while (n > 0) {
+      if (n === 15) { s += 'טו'; break; }
+      if (n === 16) { s += 'טז'; break; }
+      for (var i = 0; i < GEM.length; i++) if (GEM[i][0] <= n) { s += GEM[i][1]; n -= GEM[i][0]; break; }
+    }
+    return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳';
+  }
+  var MOIS = { Kislev: 'בְּכִסְלֵו', Tevet: 'בְּטֵבֵת' };
+  function dateHebraique(d) {
+    var h = heb(d);
+    return gematria(h.jour) + ' ' + (MOIS[h.mois] || h.mois) + ' ' + gematria(h.an % 1000);
+  }
+  var fmtFr = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  var NER = ['', 'נֵר רִאשׁוֹן', 'נֵר שֵׁנִי', 'נֵר שְׁלִישִׁי', 'נֵר רְבִיעִי', 'נֵר חֲמִישִׁי', 'נֵר שִׁשִּׁי', 'נֵר שְׁבִיעִי', 'נֵר שְׁמִינִי'];
+  function nerFr(n) { return n === 1 ? '1re bougie' : n + 'e bougie'; }
+  function fr(t) { return '<span class="fr">' + t + '</span>'; }
+
+  // état à un instant donné
+  function etat(t) {
+    var aujourd = jour(t);
+    if (t >= momentAllumage(aujourd)) {
+      var n = soirDe(aujourd);
+      if (n) return { type: 'allume', n: n, veille: aujourd };
+      if (soirDe(jour(aujourd, -1)) === 8) return { type: 'apres', depuis: aujourd };
+    } else {
+      var hier = soirDe(jour(aujourd, -1)), ceSoir = soirDe(aujourd);
+      if (hier) return { type: 'journee', n: hier, veille: jour(aujourd, -1), ceSoir: ceSoir, aujourd: aujourd };
+      if (ceSoir === 1) return { type: 'ceSoir', aujourd: aujourd };
+    }
+    // fête finie depuis peu : la hanoukia reste pleine une semaine
+    for (var k = 1; k <= 7; k++) if (soirDe(jour(aujourd, -k)) === 8) return { type: 'apres', depuis: aujourd };
+    return { type: 'avant', aujourd: aujourd };
+  }
+
+  var ligneHe = document.getElementById('ligne-he'), ligneFr = document.getElementById('ligne-fr');
+  var note = document.getElementById('note'), dateHe = document.getElementById('date-he');
+  var apercu = 0, cleCourante = '';
+
+  function noteJour(d) {
+    if (d.getDay() === 5) return 'עֶרֶב שַׁבָּת: מַדְלִיקִים לִפְנֵי הַשְּׁקִיעָה וְלִפְנֵי נֵרוֹת שַׁבָּת' + fr('Veille de Shabbat : on allume avant le coucher du soleil et avant les bougies de Shabbat.');
+    if (d.getDay() === 6) return 'מוֹצָאֵי שַׁבָּת: מַדְלִיקִים אַחֲרֵי צֵאת הַשַּׁבָּת' + fr('Samedi soir : on allume après la sortie du Shabbat.');
+    return '';
+  }
+
+  function affiche(force) {
+    var e = etat(maintenant());
+    var n = 0, he = '', frT = '', nt = '', dh = '', cle;
+    if (apercu) {
+      n = apercu;
+      he = NER[n] + ' שֶׁל חֲנֻכָּה';
+      frT = 'Aperçu : ' + nerFr(n) + ' de Hanouka';
+      cle = 'apercu' + n;
+    } else if (e.type === 'allume') {
+      n = e.n;
+      he = NER[n] + ' שֶׁל חֲנֻכָּה';
+      frT = nerFr(n) + ' de Hanouka · ' + fmtFr.format(e.veille) + ' au soir';
+      dh = dateHebraique(jour(e.veille, 1));
+      nt = noteJour(e.veille);
+      cle = 'allume' + n;
+    } else if (e.type === 'journee') {
+      n = e.n;
+      dh = dateHebraique(e.aujourd);
+      if (e.ceSoir) {
+        he = 'הָעֶרֶב בְּשָׁעָה ' + hhmm(e.aujourd) + ': ' + NER[e.ceSoir];
+        frT = 'Ce soir à ' + heureFr(e.aujourd) + ' : ' + nerFr(e.ceSoir) + ' (hier soir : ' + nerFr(n) + ')';
+        nt = noteJour(e.aujourd);
+      } else {
+        he = 'חֲנֻכָּה שָׂמֵחַ!';
+        frT = 'Hier soir : la 8e et dernière bougie';
+      }
+      cle = 'journee' + n;
+    } else if (e.type === 'ceSoir') {
+      he = 'הָעֶרֶב בְּשָׁעָה ' + hhmm(e.aujourd) + ': ' + NER[1];
+      frT = 'Ce soir à ' + heureFr(e.aujourd) + ' : la 1re bougie de Hanouka';
+      nt = noteJour(e.aujourd);
+      cle = 'ceSoir';
+    } else if (e.type === 'apres') {
+      n = 8;
+      var proch = prochainPremierSoir(jour(e.depuis, 30));
+      he = 'לְהִתְרָאוֹת בַּשָּׁנָה הַבָּאָה!';
+      frT = proch ? 'À l\'an prochain : 1re bougie le ' + fmtFr.format(proch) + ' au soir' : '';
+      cle = 'apres';
+    } else {
+      var premier = prochainPremierSoir(e.aujourd);
+      var jours = Math.round((premier - e.aujourd) / 864e5);
+      he = jours === 1 ? 'מָחָר בָּעֶרֶב: חֲנֻכָּה!' : 'עוֹד ' + jours + ' יָמִים לַחֲנֻכָּה';
+      frT = (jours === 1 ? 'Demain soir' : 'Dans ' + jours + ' jours') + ' : 1re bougie le ' + fmtFr.format(premier) + ' au soir';
+      cle = 'avant' + jours;
+    }
+    ligneHe.textContent = he;
+    ligneFr.textContent = frT;
+    note.innerHTML = nt;
+    dateHe.textContent = dh;
+    document.querySelectorAll('#soirs button').forEach(function (b) { b.classList.toggle('actif', +b.dataset.n === apercu); });
+    if (force || cle !== cleCourante) {
+      // on anime l'allumage quand on ouvre l'application ou quand l'heure arrive
+      montre(n, e.type === 'allume' || apercu > 0 || force === 'anime');
+      cleCourante = cle;
+    }
+    return e;
+  }
+
+  /* ---------- 4. Boutons ---------- */
+  var soirs = document.getElementById('soirs');
+  for (var i = 1; i <= 8; i++) {
+    var b = document.createElement('button');
+    b.textContent = gematria(i).replace('׳', ''); b.dataset.n = i;
+    b.setAttribute('aria-label', nerFr(i));
+    soirs.appendChild(b);
+  }
+  var bAujourdhui = document.createElement('button');
+  bAujourdhui.innerHTML = 'הַיּוֹם' + fr('Aujourd\'hui');
+  bAujourdhui.dataset.n = 0;
+  soirs.appendChild(bAujourdhui);
+  soirs.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    apercu = +b.dataset.n;
+    affiche(apercu ? true : 'anime');
+  });
+  document.getElementById('b-soirs').onclick = function () { soirs.classList.toggle('ouvert'); };
+  document.getElementById('b-rallumer').onclick = function () { affiche('anime'); };
+  document.getElementById('scene').onclick = function () { document.body.classList.toggle('calme'); gardeEcran(); };
+
+  function ouvre(id) { document.getElementById(id).classList.add('ouvert'); }
+  document.querySelectorAll('[data-ferme]').forEach(function (b) {
+    b.onclick = function () { document.getElementById(b.dataset.ferme).classList.remove('ouvert'); };
+  });
+
+  /* ---------- 5. Bénédictions ---------- */
+  var BARUCH = 'בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם';
+  var BRACHOT = [
+    BARUCH + ', אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל חֲנֻכָּה.',
+    BARUCH + ', שֶׁעָשָׂה נִסִּים לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה.',
+    BARUCH + ', שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.'
+  ];
+  var MAOZ = 'מָעוֹז צוּר יְשׁוּעָתִי, לְךָ נָאֶה לְשַׁבֵּחַ,<br>תִּכּוֹן בֵּית תְּפִלָּתִי, וְשָׁם תּוֹדָה נְזַבֵּחַ.<br>לְעֵת תָּכִין מַטְבֵּחַ מִצָּר הַמְנַבֵּחַ,<br>אָז אֶגְמֹר בְּשִׁיר מִזְמוֹר חֲנֻכַּת הַמִּזְבֵּחַ.';
+
+  document.getElementById('b-brachot').onclick = function () {
+    var e = etat(maintenant());
+    var n = apercu || (e.type === 'allume' ? e.n : e.type === 'ceSoir' ? 1 : e.type === 'journee' ? e.ceSoir : 0);
+    var h = '<h2>בִּרְכוֹת הַדְלָקַת נֵרוֹת חֲנֻכָּה' + fr(n ? 'Bénédictions du soir : ' + nerFr(n) : 'Bénédictions de l\'allumage') + '</h2>';
+    h += '<p class="beracha">' + BRACHOT[0] + '</p>';
+    h += '<p class="beracha">' + BRACHOT[1] + '</p>';
+    if (n === 1 || !n) h += '<p class="beracha">' + (n ? '' : '<small>בַּלַּיְלָה הָרִאשׁוֹן בִּלְבַד' + fr('le premier soir seulement') + '</small>') + BRACHOT[2] + '</p>';
+    h += '<hr class="separe"><h2>מָעוֹז צוּר</h2><p class="poeme">' + MAOZ + '</p>';
+    document.getElementById('brachot-contenu').innerHTML = h;
+    ouvre('p-brachot');
+  };
+
+  /* ---------- 6. Installation et partage ---------- */
+  // adresse à donner : toujours celle du site, même pendant un essai sur le Mac
+  var adresse = 'https://lecons.hebreu-zen.cloud/hanoukia/hanoukia.html';
+  document.getElementById('adresse').textContent = adresse;
+  document.getElementById('b-installer').onclick = function () { ouvre('p-installer'); };
+  var invite = null;
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault(); invite = ev;
+    var z = document.getElementById('zone-installer-direct');
+    z.innerHTML = '<button id="b-installer-direct">📲 Installer maintenant</button>';
+    document.getElementById('b-installer-direct').onclick = function () { invite.prompt(); };
+  });
+  var bPartager = document.getElementById('b-partager');
+  if (!navigator.share) bPartager.style.display = 'none';
+  bPartager.onclick = function () {
+    navigator.share({ title: 'חנוכייה', text: 'Une hanoukia qui s\'allume chaque soir de Hanouka', url: adresse }).catch(function () {});
+  };
+  document.getElementById('b-copier').onclick = function () {
+    var ok = document.getElementById('copie-ok');
+    if (navigator.clipboard) navigator.clipboard.writeText(adresse).then(function () { ok.textContent = ' Copié ✓'; }, function () { ok.textContent = ''; });
+  };
+
+  // garder l'écran allumé quand la hanoukia brille (si l'appareil le permet)
+  var verrou = null;
+  function gardeEcran() {
+    try {
+      if ('wakeLock' in navigator && !verrou) navigator.wakeLock.request('screen').then(function (v) {
+        verrou = v; v.addEventListener('release', function () { verrou = null; });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { gardeEcran(); affiche(); } });
+
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+
+  /* ---------- 7. Départ ---------- */
+  affiche(true);
+  setInterval(function () { if (!apercu) affiche(); }, 20000);
+})();
+</script>
+</body>
+</html>

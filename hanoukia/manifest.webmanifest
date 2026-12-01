@@ -1,0 +1,18 @@
+{
+  "name": "חנוכייה",
+  "short_name": "חנוכייה",
+  "description": "Une hanoukia qui s'allume chaque soir de Hanouka.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./hanoukia.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
