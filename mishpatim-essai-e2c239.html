@@ -4565,7 +4565,8 @@ attachStore();
       '<li>Transformez une phrase (passé, pluriel, question…) pour voir comment elle change.</li>' +
       '<li><b>Trous</b>, <b>Escalier</b>, <b>Confusion</b> : jouez avec la même racine.</li>' +
       '<li><b>Créer</b> : écrivez votre propre phrase, Claude la corrige.</li>' +
-      '<li><b>Traduire</b> et <b>Réviser</b> : vérifiez que vous comprenez, et revenez sur ce qui a résisté.</li></ol>' +
+      '<li><b>Traduire</b> et <b>Réviser</b> : vérifiez que vous comprenez, et revenez sur ce qui a résisté.</li>' +
+      '<li><b>Par le mot</b> (abonnement Complet) : un mot rencontré dans un texte vous arrête ? Retrouvez sa racine, puis tous ses sens.</li></ol>' +
       '<h5>Pour aller plus loin</h5><p>Une racine par séance suffit. Tous les onglets travaillent sur la racine choisie dans l’Atelier : commencez toujours par là.</p>' +
       '<h5>Lecture (Lente / Moyenne / Normale)</h5><p>La vitesse de la voix pour tous les boutons 🔊. Commencez par « Lente ».</p>' +
       '<h5>Pour une voix plus juste</h5><p>La page choisit la meilleure voix hébraïque de votre appareil. Installez la voix hébraïque « premium » ou « améliorée » : sur Mac, Réglages Système › Accessibilité › Contenu énoncé › Voix du système › Gérer les voix › Hébreu ; sur iPhone et iPad, Réglages › Accessibilité › Contenu énoncé › Voix › Hébreu. La voix lit toujours le texte avec son nikoud : c’est ce qui lui évite les erreurs de prononciation.</p>',
@@ -4679,7 +4680,34 @@ attachStore();
     tatelier:
       '<p>Les phrases travaillées dans l’Atelier, rangées par racine. Cliquez sur une racine pour traduire ses phrases.</p>',
     tcahier:
-      '<p>129 phrases en séries, du plus simple au plus difficile. Commencez par la série 1 ; la barre de couleur montre vos réussites.</p>'
+      '<p>129 phrases en séries, du plus simple au plus difficile. Commencez par la série 1 ; la barre de couleur montre vos réussites.</p>',
+    parlemot:
+      '<h5>À quoi ça sert</h5><p>Partir d’un mot rencontré dans un texte, même sans nikoud, et remonter à sa racine. Puis voir tous les sens de cette racine et le <b>fil du sens</b> : la phrase qui relie ces sens les uns aux autres, pour qu’ils se retiennent ensemble.</p>' +
+      '<h5>Le parcours conseillé</h5><ol>' +
+      '<li><b>1 · Décoder un mot</b> : le mot qui vous arrête dans un texte.</li>' +
+      '<li><b>2 · Déplier une racine</b> : tous ses sens, ses mots, ses pièges.</li>' +
+      '<li><b>3 · Lire un texte</b> : un passage court, lu racine par racine.</li>' +
+      '<li><b>📒 Mes mots</b> : le jeu « retrouver la racine », pour les garder en mémoire.</li></ol>' +
+      '<h5>Vue simple ou complète</h5><p><b>Simple</b> : l’essentiel (la racine, le sens, le piège). <b>Complète</b> : toute la méthode, avec les lettres du mot une à une et toutes les racines possibles que Claude a testées. Commencez en vue simple ; passez en vue complète quand un résultat vous étonne.</p>' +
+      '<h5>Pour aller plus loin</h5><p>Une racine trouvée ici peut devenir la racine de l’Atelier (« Travailler cette racine dans l’Atelier ») : vous passez de la lecture à la fabrication de phrases.</p>',
+    p1:
+      '<h5>À quoi ça sert</h5><p>Retrouver la racine d’un mot tel qu’on le lit dans un journal ou un livre : souvent sans nikoud, avec des lettres ajoutées devant (<span dir="rtl">ו, ה, ב, ל, מ, ש</span>…), derrière (terminaisons, pronoms) ou au milieu (<span dir="rtl">ו, י</span>).</p>' +
+      '<h5>Comment faire</h5><p>Écrivez le mot exactement comme vous l’avez vu, puis « ✨ Décoder ». Si vous avez la phrase où il apparaît, ajoutez-la dans la seconde case : elle aide Claude à choisir entre deux lectures possibles d’un même mot.</p>' +
+      '<p>Vous obtenez le mot avec son nikoud, sa racine, son binyan, son sens, et le <b>⚠️ piège</b> à éviter (une fausse racine qui ressemble à la vraie). « Déplier … → » ouvre le volet 2 sur cette racine. Le mot est gardé dans <b>📒 Mes mots</b>.</p>' +
+      '<p class="ex">Exemples : <span dir="rtl">התכתבו</span> (deux ת, mais une seule appartient à la racine), <span dir="rtl">מציע</span> (une racine cachée), <span dir="rtl">לשמוע</span>, <span dir="rtl">הוגלה</span>.</p>' +
+      '<h5>Pour aller plus loin</h5><p>Avant de cliquer, essayez de deviner vous-même la racine : barrez les lettres qui vous semblent ajoutées, puis comparez avec la réponse. Un décodage compte pour 2 demandes à l’IA.</p>',
+    p2:
+      '<h5>À quoi ça sert</h5><p>Voir d’un coup tout ce qu’une racine a donné : ses sens binyan par binyan (avec un exemple pour chacun), les noms et adjectifs qui en viennent, ses pièges, et le <b>fil du sens</b> qui relie le tout.</p>' +
+      '<h5>Comment faire</h5><p>Écrivez la racine (avec ou sans points : <span dir="rtl">כתב</span> ou <span dir="rtl">כ.ת.ב</span>), puis « ✨ Déplier ». Cliquez sur un mot hébreu pour l’écouter.</p>' +
+      '<h5>Pour aller plus loin</h5><p>Lisez le fil du sens à voix haute, puis cachez-le et essayez de le redire : si vous pouvez passer d’un sens à l’autre sans regarder, les mots de la racine sont acquis. Exemple avec <span dir="rtl">כ.ת.ב</span> : tracer → adresser → échanger → imposer.</p>',
+    p3:
+      '<h5>À quoi ça sert</h5><p>Lire un passage court par ses racines : chaque mot important est ramené à sa racine, puis Claude montre ce que la suite des racines dessine (le mot qui revient, les oppositions, ce que le texte annonce).</p>' +
+      '<h5>Comment faire</h5><p>Collez un passage de 8 lignes au plus (un article, un verset, une chanson), puis « ✨ Lire par les racines ». Cliquez sur un mot pour l’écouter, sur une racine pour la déplier (volet 2). ⬇ PDF pour garder la lecture.</p>' +
+      '<h5>Pour aller plus loin</h5><p>Un texte court et dense vaut mieux qu’un long : par exemple le premier verset de la Genèse (<span dir="rtl">בראשית ברא אלהים…</span>), ou le titre et la première phrase d’un article.</p>',
+    p4:
+      '<h5>À quoi ça sert</h5><p>Tous les mots que vous avez décodés au volet 1, et un jeu pour les retenir : on vous montre le mot tel que vous l’aviez écrit, vous écrivez sa racine.</p>' +
+      '<h5>Comment faire</h5><p>« 🎯 Retrouver la racine » lance le jeu sur les mots à revoir aujourd’hui. Bonne réponse : le mot monte d’un niveau (sur 5) et revient plus tard (après 1, 3, 7, 14, puis 30 jours). Mauvaise réponse : il revient le jour même. 🔊 pour écouter, « Revoir » pour relire son analyse, ✕ pour le retirer de la liste.</p>' +
+      '<h5>Pour aller plus loin</h5><p>Faites le jeu au début de chaque séance, avant de décoder de nouveaux mots : quelques minutes suffisent.</p>'
   };
 
   function creer(cle){
@@ -4740,6 +4768,7 @@ attachStore();
     modeEmploi('escalier',  'sp-e', 'Escalier');
     modeEmploi('trous',     'sp-q', 'Trous');
     modeEmploi('confusion', 'sp-x', 'Confusion');
+    modeEmploi('parlemot',  'sp-p', 'Par le mot');
 
     /* Créer */
     var ch2 = document.querySelectorAll('#cr-v1 h2');
@@ -4754,6 +4783,11 @@ attachStore();
     var eh2 = document.querySelectorAll('#sp-e h2');
     if (eh2[0]) poser('es1', eh2[0]);
     if (eh2[1]) poser('es2', eh2[1]);
+    /* Par le mot */
+    ['p-1','p-2','p-3','p-4'].forEach(function(id, i){
+      var h = document.querySelector('#' + id + ' > h2');
+      if (h) poser(['p1','p2','p3','p4'][i], h);
+    });
     /* Trous */
     var ql = document.querySelector('#sp-q .grp2 .lab');
     if (ql) poser('qreg', ql, ql.closest('.grp2').parentElement);
