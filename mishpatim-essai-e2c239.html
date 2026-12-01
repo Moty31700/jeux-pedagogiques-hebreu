@@ -17,8 +17,8 @@
   var WEBHOOK_PROG = 'https://n8n.hebreu-zen.cloud/webhook/mishpatim-progression';
   var CLE = 'hz-mishpatim-acces';
   var ONGLET_DE = { 'tab-w': 'atelier', 'tab-m': 'atelier', 'tab-r': 'reviser', 'tab-q': 'trous',
-                    'tab-x': 'confusion', 'tab-c': 'creer', 'tab-t': 'traduire', 'tab-e': 'escalier' };
-  var NOMS = { creer: 'Créer', traduire: 'Traduire', escalier: 'Escalier' };
+                    'tab-x': 'confusion', 'tab-c': 'creer', 'tab-t': 'traduire', 'tab-e': 'escalier', 'tab-p': 'parlemot' };
+  var NOMS = { creer: 'Créer', traduire: 'Traduire', escalier: 'Escalier', parlemot: 'Par le mot' };
 
   var acces = null, statut = null;
   var resoudre;
@@ -950,6 +950,74 @@ textarea.mt-ans:focus{border-color:var(--accent);outline:none}
 .x-list span{font-size:.68rem;color:var(--muted);max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .x-list button.on{border-color:var(--root);background:var(--root-soft)}
 #rconf{align-self:center}
+/* ===== Onglet Par le mot : du mot rencontré à la racine, puis au fil du sens ===== */
+#sp-p{display:flex;flex-direction:column;gap:16px}
+#p-vol{flex-wrap:wrap}
+.p-in{font:600 1.5rem var(--heb);direction:rtl;text-align:right;flex:1 1 9rem}
+.p-ctx{flex:none;width:100%;font:1.05rem var(--heb);direction:rtl;text-align:right}
+.tabs{flex-wrap:wrap}
+#p-txt{width:100%;min-height:150px;resize:vertical;font:1.25rem/1.7 var(--heb);direction:rtl;text-align:right;background:var(--bg)}
+.p-word{font:700 2.6rem/1.2 var(--heb);direction:rtl;text-align:center;color:var(--ink)}
+.p-lets{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;justify-content:center}
+.p-let{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:5.2em;max-width:11em;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.p-let b{font:700 1.9rem/1.1 var(--heb)}
+.p-let span{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.p-let i{font-size:.74rem;color:var(--muted);font-style:normal;text-align:center}
+.p-let.solide{border-color:var(--root);background:var(--root-soft)} .p-let.solide b,.p-let.solide span{color:var(--root)}
+.p-let.prefixe,.p-let.suffixe{border-color:var(--accent);background:var(--accent-soft)} .p-let.prefixe span,.p-let.suffixe span{color:var(--accent)}
+.p-let.voyelle{border-style:dashed} .p-let.voyelle b{color:var(--muted)} .p-let.voyelle span{color:var(--muted)}
+.p-let.faible{border-color:var(--claude);background:var(--claude-soft)} .p-let.faible b,.p-let.faible span{color:var(--claude)}
+.p-sol{text-align:center;font-size:.95rem}
+.p-sol b{font:700 1.5rem var(--heb);color:var(--root)}
+.p-hyp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);align-items:baseline}
+.p-hyp .v{grid-row:span 2;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.p-hyp .v.retenue{background:var(--ok-soft);color:var(--ok)} .p-hyp .v.possible{background:var(--close-soft);color:var(--close)} .p-hyp .v.ecartee{background:var(--miss-soft);color:var(--miss)}
+.p-hyp .lh{font:500 1.25rem var(--heb);direction:rtl;text-align:right}
+.p-hyp .lw{font-size:.9rem;color:var(--muted)}
+.p-ans{border:2px solid var(--root);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
+.p-ans .f{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.p-ans .f b{font:600 2rem/1.3 var(--heb);direction:rtl}
+.p-ans .tr{color:var(--muted);font-style:italic}
+.p-kv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem}
+.p-kv span b[lang=he]{font-family:var(--heb);font-size:1.1rem;color:var(--root)}
+.p-trap{border-inline-start:3px solid var(--claude);background:var(--claude-soft);border-radius:0 9px 9px 0;padding:8px 12px;font-size:.93rem}
+.p-fil{background:#fff7e6;border:1px solid #ecd3a3;border-radius:10px;padding:10px 14px;color:#4a3410}
+.p-fil .st{font-weight:600;margin-bottom:4px}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .p-fil{background:#33281a;border-color:#6b5226;color:#f0dcb8} }
+:root[data-theme="dark"] .p-fil{background:#33281a;border-color:#6b5226;color:#f0dcb8}
+.p-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.p-head .x-root{font-size:2.8rem}
+.p-img{font-size:1rem;color:var(--muted)}
+.p-tab{width:100%;border-collapse:collapse;font-size:.93rem}
+.p-tab th{text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--line)}
+.p-tab td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.p-tab .h{font:500 1.2rem/1.45 var(--heb);direction:rtl;text-align:right;white-space:nowrap}
+.p-tab .hx{font:1.1rem/1.55 var(--heb);direction:rtl;text-align:right;display:block}
+.p-tab .fx{color:var(--muted);font-size:.85rem;display:block}
+.p-tab .pg{color:var(--warn);font-size:.85rem;display:block;margin-top:2px}
+.p-twrap{overflow-x:auto}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+.p-chips > *{direction:ltr;display:flex;flex-direction:column;align-items:center;padding:4px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);line-height:1.3;max-width:15em}
+.p-chips b{font:600 1.15rem var(--heb);direction:rtl}
+.p-chips span{font-size:.78rem;color:var(--muted);text-align:center}
+.p-chips button:hover{border-color:var(--root)}
+.p-obs{display:flex;flex-direction:column;gap:8px;margin:0;padding-inline-start:20px}
+.p-obs b{display:block}
+.p-mot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);align-items:center}
+.p-mot .mh{direction:rtl;text-align:right;font:1.2rem/1.5 var(--heb)}
+.p-mot .mf{font-size:.88rem;color:var(--muted)}
+.p-mot .ma{grid-row:1/span 2;grid-column:2;display:flex;gap:4px}
+.p-mot .ma button{padding:2px 8px;font-size:.82rem}
+.p-quiz{border:2px solid var(--accent);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.p-quiz .q{font:700 2.4rem/1.3 var(--heb);direction:rtl;text-align:center}
+.p-quiz input{font:600 1.4rem var(--heb);direction:rtl;text-align:center}
+.p-ok{color:var(--ok);font-weight:600} .p-ko{color:var(--miss);font-weight:600}
+.p-ctxshow{font:1.3rem/1.6 var(--heb);text-align:right;background:var(--bg);border-radius:9px;padding:6px 12px}
+.p-chain i{font:600 1rem var(--heb);color:var(--root);font-style:normal;direction:rtl}
+.p-chain .me{border-color:var(--root);background:var(--root-soft);box-shadow:0 0 0 1px var(--root)}
+.p-chain .gr{opacity:.6}
+.p-hyp.nx{opacity:.5}
+.p-hyp .lh[title]:hover{color:var(--accent)}
 </style>
 
 <div class="wrap">
@@ -969,6 +1037,7 @@ textarea.mt-ans:focus{border-color:var(--accent);outline:none}
       <button id="tab-e" aria-pressed="false">🪜 Escalier</button>
       <button id="tab-q" aria-pressed="false">✏️ Trous</button>
       <button id="tab-x" aria-pressed="false">🔀 Confusion</button>
+      <button id="tab-p" aria-pressed="false">🔎 Par le mot</button>
     </nav>
     </div>
   </header>
@@ -1235,6 +1304,46 @@ textarea.mt-ans:focus{border-color:var(--accent);outline:none}
     <div id="t-main"></div>
     <p class="mt-note" id="t-save"></p>
   </section>
+
+  <!-- ========== PAR LE MOT ========== -->
+  <section id="sp-p" hidden>
+    <div class="box">
+      <h2>🔎 Par le mot</h2>
+      <span class="hint">On part d’un mot rencontré dans un texte, même sans nikoud, et on remonte à sa racine : on écarte les lettres ajoutées, on déjoue les pièges, puis on déplie tous les sens de la racine et le fil qui les relie.</span>
+      <div class="row"><span class="lab">Volet</span><div class="seg" id="p-vol"><button type="button" data-v="1">1 · Décoder un mot</button><button type="button" data-v="2">2 · Déplier une racine</button><button type="button" data-v="3">3 · Lire un texte</button><button type="button" data-v="4">📒 Mes mots <span class="n" id="p-n"></span></button></div></div>
+      <div class="row"><span class="lab">Vue</span><div class="seg" id="p-vue"><button type="button" data-v="simple" title="L’essentiel : la racine, le sens, le piège et l’enfilade">Simple</button><button type="button" data-v="complete" title="Tout : les lettres réelles, le chapitre et toutes ses racines, les détails">Complète</button></div><span class="hint">La vue simple montre l’essentiel ; la vue complète montre toute la méthode du Shorashon.</span></div>
+    </div>
+
+    <form class="box" id="p-1" autocomplete="off">
+      <h2><span class="step">1</span> Décoder un mot</h2>
+      <span class="hint">Écrivez le mot tel que vous l’avez vu, avec ou sans nikoud. Vous pouvez ajouter la phrase où il apparaît : elle aide à choisir entre deux lectures.</span>
+      <div class="row"><input id="p-mot" class="p-in" lang="he" dir="rtl" maxlength="30" placeholder="התכתבו" aria-label="Mot hébreu à décoder"><button type="submit" id="p-go1" class="cl pri">✨ Décoder</button><button type="button" id="p-new1" title="Effacer le mot, la phrase et le résultat">↺ Nouvelle recherche</button></div>
+      <input id="p-ctx" class="p-ctx" lang="he" dir="rtl" maxlength="200" placeholder="La phrase où vous l’avez trouvé (facultatif)" aria-label="Phrase où le mot apparaît">
+      <div id="p-1out" class="side" style="gap:12px"></div>
+    </form>
+
+    <form class="box" id="p-2" autocomplete="off" hidden>
+      <h2><span class="step">2</span> Déplier une racine</h2>
+      <span class="hint">Tous les sens de la racine, binyan par binyan, les mots qui en viennent, ses pièges, et le fil du sens qui relie le tout.</span>
+      <div class="row"><input id="p-rac" class="p-in" lang="he" dir="rtl" maxlength="12" placeholder="כתב" aria-label="Racine à déplier"><button type="submit" id="p-go2" class="cl pri">✨ Déplier</button><button type="button" id="p-new2" title="Effacer la racine et le résultat">↺ Nouvelle recherche</button></div>
+      <div id="p-2out" class="side" style="gap:12px"></div>
+    </form>
+
+    <form class="box" id="p-3" autocomplete="off" hidden>
+      <h2><span class="step">3</span> Lire un texte par ses racines</h2>
+      <span class="hint">Collez un passage court (8 lignes au plus). Chaque mot est ramené à sa racine, puis Claude montre ce que la suite des racines dessine : le mot directeur, les oppositions, ce que le texte annonce.</span>
+      <textarea id="p-txt" lang="he" dir="rtl" maxlength="900" placeholder="הדבק כאן קטע קצר…" aria-label="Texte hébreu à lire par ses racines"></textarea>
+      <div class="row"><button type="submit" id="p-go3" class="cl pri">✨ Lire par les racines</button><button type="button" id="p-new3" title="Effacer le texte et le résultat">↺ Nouveau texte</button><button type="button" id="p-pdf" class="small" hidden>⬇ PDF</button><span class="hint" id="p-tn"></span></div>
+      <div id="p-3out" class="side" style="gap:12px"></div>
+    </form>
+
+    <div class="box" id="p-4" hidden>
+      <h2>📒 Mes mots décodés</h2>
+      <span class="hint">Chaque mot décodé est gardé ici. Le jeu : retrouver la racine d’un mot écrit sans nikoud. Les mots connus reviennent de plus en plus espacés.</span>
+      <div id="p-4out" class="side" style="gap:10px"></div>
+    </div>
+  </section>
+
 </div>
 
 <script>
@@ -2514,8 +2623,8 @@ document.querySelectorAll('#th-dir button').forEach(b => b.onclick = () => setTh
 setThDir(thDir);
 
 /* ===================== ESPACES ET DÉMARRAGE ===================== */
-function tab(k){ ['w','c','m','r','t','e','q','x'].forEach(x => { $('tab-' + x).classList.toggle('on', x === k); $('tab-' + x).setAttribute('aria-pressed', String(x === k)); $('sp-' + x).hidden = x !== k; }); if (k === 'm') renderList(); if (k === 'r') rvStart(false); if (k === 'c') crRender(); if (k === 't' && window.mtRefresh) window.mtRefresh(); if (k === 'e') esRender(); if (k === 'q') qRender(); if (k === 'x') xRender(); }
-$('tab-w').onclick = () => tab('w'); $('tab-c').onclick = () => tab('c'); $('tab-m').onclick = () => tab('m'); $('tab-r').onclick = () => tab('r'); $('tab-t').onclick = () => tab('t'); $('tab-e').onclick = () => tab('e'); $('tab-q').onclick = () => tab('q'); $('tab-x').onclick = () => tab('x');
+function tab(k){ ['w','c','m','r','t','e','q','x','p'].forEach(x => { $('tab-' + x).classList.toggle('on', x === k); $('tab-' + x).setAttribute('aria-pressed', String(x === k)); $('sp-' + x).hidden = x !== k; }); if (k === 'm') renderList(); if (k === 'r') rvStart(false); if (k === 'c') crRender(); if (k === 't' && window.mtRefresh) window.mtRefresh(); if (k === 'e') esRender(); if (k === 'q') qRender(); if (k === 'x') xRender(); if (k === 'p') pRender(); }
+$('tab-w').onclick = () => tab('w'); $('tab-c').onclick = () => tab('c'); $('tab-m').onclick = () => tab('m'); $('tab-r').onclick = () => tab('r'); $('tab-t').onclick = () => tab('t'); $('tab-e').onclick = () => tab('e'); $('tab-q').onclick = () => tab('q'); $('tab-x').onclick = () => tab('x'); $('tab-p').onclick = () => tab('p');
 
 function showExample(){
   proposals = EXAMPLE.props.map(p => Object.assign({ example: true, registre: '', change: '' }, p));
@@ -3188,11 +3297,416 @@ async function xAsk(){
 }
 xFlag();
 
+/* ===================== PAR LE MOT ===================== */
+// Du mot rencontré (souvent sans nikoud) à la racine, puis aux sens de la racine et au fil du sens.
+// Résultats gardés dans le navigateur : mp3.pvol, mp3.pdec, mp3.pdep, mp3.ptxt, mp3.pmots
+let pVol = store.get('pvol', '1'); if (!['1','2','3','4'].includes(pVol)) pVol = '1';
+let pDec = store.get('pdec', null), pDep = store.get('pdep', null), pTxt = store.get('ptxt', null);
+let pMots = (() => { const v = store.get('pmots', []); return Array.isArray(v) ? v.filter(m => m && isStr(m.mot)) : []; })();
+const pBusy = { 1: false, 2: false, 3: false }, pErr = { 1: '', 2: '', 3: '' };
+let pVue = store.get('pvue', 'simple'); if (!['simple','complete'].includes(pVue)) pVue = 'simple';
+let pQ = null; // jeu « Mes mots » : { m, shown, ok }
+const pArr = a => Array.isArray(a) ? a : [];
+const pS = v => isStr(v) ? v.trim() : '';
+const pKey = r => normR(r);
+const pDots = r => { const k = pKey(r); if (!k) return ''; const a = k.split(''); a[a.length - 1] = X_FIN[a[a.length - 1]] || a[a.length - 1]; return a.join('.'); };
+const pDue = () => pMots.filter(m => !m.due || m.due <= today());
+function pCount(){ const n = pDue().length; $('p-n').textContent = n ? String(n) : ''; }
+function pSay(t){ if (!window.speechSynthesis || !isStr(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/[·;]/g, ',')); u.lang = 'he-IL'; u.rate = RATES[speed]; speechSynthesis.speak(u); }
+function pBtn(txt, cls, fn, title){ const b = el('button', cls || '', txt); b.type = 'button'; if (title) b.title = title; b.onclick = fn; return b; }
+function pHe(tag, cls, txt){ const e = el(tag, cls, txt); e.lang = 'he'; e.dir = 'rtl'; return e; }
+function pWait(txt){ const w = el('div', 'wait'); w.appendChild(el('span', 'dot')); w.append(txt); return w; }
+function pNoClaude(box){ if (!sample) box.appendChild(el('span', 'hint', 'Connectez-vous pour utiliser l’IA.')); }
+function pGoRoot(r, k){ const key = pKey(r); if (key.length < 2) return; setRoot(key); tab(k); }
+
+function pSetVol(v){ pVol = v; store.set('pvol', v);
+  document.querySelectorAll('#p-vol button').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  ['1','2','3','4'].forEach(k => { $('p-' + k).hidden = k !== v; });
+  pRender(); }
+document.querySelectorAll('#p-vol button').forEach(b => b.onclick = () => pSetVol(b.dataset.v));
+function pSetVue(v){ pVue = v; store.set('pvue', v); document.querySelectorAll('#p-vue button').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); pRender(); }
+document.querySelectorAll('#p-vue button').forEach(b => b.onclick = () => pSetVue(b.dataset.v));
+
+function pRender(){
+  if (!$('sp-p')) return;
+  pCount();
+  ['p-go1','p-go2','p-go3'].forEach((id, i) => { $(id).disabled = !sample || pBusy[i + 1]; });
+  if (pVol === '1') pRender1(); else if (pVol === '2') pRender2(); else if (pVol === '3') pRender3(); else pRender4();
+}
+
+/* ----- volet 1 : décoder un mot (méthode du Shorashon) ----- */
+// 1. Claude repère les lettres réelles (celles qui ne tombent jamais) et le ou les chapitres à regarder.
+// 2. La page calcule TOUTES les racines candidates de chaque chapitre (lettre faible remise devant, au milieu, à la fin, redoublement).
+// 3. Claude teste chaque candidate contre le mot : existe-t-elle ? colle-t-elle ? Une seule doit rester.
+const P_ROLES = { prefixe: 'préfixe', solide: 'réelle', voyelle: 'voyelle', faible: 'faible', suffixe: 'suffixe' };
+const P_VERD = { retenue: '✔ retenue', possible: '? possible', ecartee: '✘ écartée' };
+function pCands(letters){
+  const L = [...pKey(letters)], out = [];
+  const add = s => { if (s && !out.includes(s)) out.push(s); };
+  if (L.length === 1){ const [X] = L; ['נ' + X + 'ה', 'י' + X + 'ה', 'נו' + X, 'ני' + X].forEach(add); }
+  else if (L.length === 2){ const [X, Y] = L; [X + Y + 'ה', 'נ' + X + Y, 'י' + X + Y, X + 'ו' + Y, X + 'י' + Y, X + Y + Y, X + Y + X + Y].forEach(add); }
+  else if (L.length >= 3 && L.length <= 5) add(L.join(''));
+  return out;
+}
+function pVueOn(){ return pVue === 'complete'; }
+function pRender1(){
+  const out = $('p-1out'); out.innerHTML = '';
+  pNoClaude(out);
+  if (pBusy[1]){ out.appendChild(pWait(pBusy[1] === 2 ? 'Claude teste toutes les racines du chapitre…' : 'Claude repère les lettres réelles du mot…')); return; }
+  if (pErr[1]) out.appendChild(el('div', 'err', pErr[1]));
+  if (!pDec || !pDec.o){ out.appendChild(el('p', 'empty', 'Essayez avec לשמוע, מציע, התכתבו ou הוגלה.')); return; }
+  const o = pDec.o, r = o.reponse || {}, full = pVueOn();
+  out.appendChild(pHe('div', 'p-word', pS(o.mot) || pDec.q));
+  const lets = pArr(o.lettres).filter(x => x && isStr(x.l));
+  if (full && lets.length){
+    out.appendChild(el('div', 'lab', 'Étape 1 · Les lettres réelles du mot'));
+    const row = el('div', 'p-lets');
+    lets.forEach(x => { const role = P_ROLES[x.role] ? x.role : 'solide'; const c = el('div', 'p-let ' + role);
+      c.appendChild(pHe('b', '', x.l.trim())); c.appendChild(el('span', '', P_ROLES[role])); if (isStr(x.note)) c.appendChild(el('i', '', x.note.trim())); row.appendChild(c); });
+    out.appendChild(row);
+  }
+  const chs = pArr(o.chapitres).filter(c => c && isStr(c.lettres));
+  if (full && chs.length){
+    const cand = new Map(pArr(o.candidats).filter(c => c && isStr(c.racine)).map(c => [pKey(c.racine), c]));
+    out.appendChild(el('div', 'lab', 'Étape 2 · Le chapitre : toutes les racines possibles'));
+    chs.forEach((ch, i) => {
+      const hd = el('div', 'p-sol'); hd.append(i ? 'Autre chapitre à regarder : ' : 'Chapitre '); hd.appendChild(pHe('b', '', [...pKey(ch.lettres)].join(' '))); if (isStr(ch.pourquoi)) hd.append('  — ' + ch.pourquoi.trim()); out.appendChild(hd);
+      pArr(ch.cands).forEach(k => { const c = cand.get(k) || {}; const v = P_VERD[c.verdict] ? c.verdict : 'ecartee';
+        const d = el('div', 'p-hyp' + (c.existe === false ? ' nx' : ''));
+        d.appendChild(el('span', 'v ' + v, P_VERD[v]));
+        const lh = pHe('span', 'lh', pDots(k)); if (c.existe !== false){ lh.style.cursor = 'pointer'; lh.title = 'Déplier ' + pDots(k); lh.onclick = () => { $('p-rac').value = pDots(k); pSetVol('2'); pAsk2(); }; } d.appendChild(lh);
+        d.appendChild(el('span', 'lw', c.existe === false ? 'n’existe pas' : [pS(c.sens), pS(c.pourquoi)].filter(Boolean).join(' — ')));
+        out.appendChild(d); });
+    });
+  } else if (full){
+    const hy = pArr(o.hypotheses).filter(x => x && isStr(x.lecture)); // anciennes analyses gardées
+    hy.forEach(x => { const v = P_VERD[x.verdict] ? x.verdict : 'possible'; const d = el('div', 'p-hyp');
+      d.appendChild(el('span', 'v ' + v, P_VERD[v])); d.appendChild(pHe('span', 'lh', x.lecture.trim())); d.appendChild(el('span', 'lw', pS(x.pourquoi))); out.appendChild(d); });
+  }
+  if (!full && chs.length){
+    const cand = pArr(o.candidats).filter(c => c && isStr(c.racine)), n = chs.reduce((t, c) => t + pArr(c.cands).length, 0), ok = cand.filter(c => c.verdict === 'retenue').map(c => c.racine.trim());
+    const s = el('div', 'p-sol'); s.append('Chapitre '); s.appendChild(pHe('b', '', [...pKey(chs[0].lettres)].join(' '))); s.append(' : ' + n + ' racine' + (n > 1 ? 's' : '') + ' possible' + (n > 1 ? 's' : '') + ' testée' + (n > 1 ? 's' : '') + (ok.length ? ', retenue : ' : '.'));
+    if (ok.length) s.appendChild(pHe('b', '', ok.join(' · '))); s.appendChild(el('span', 'hint', '  (vue complète pour voir le détail)')); out.appendChild(s);
+  }
+  if (full) out.appendChild(el('div', 'lab', 'Réponse'));
+  const a = el('div', 'p-ans');
+  const f = el('div', 'f'); f.appendChild(pBtn('🔊', 'small ghost', () => pSay(r.forme || o.mot), 'Écouter')); f.appendChild(pHe('b', '', pS(r.forme) || pS(o.mot))); a.appendChild(f);
+  if (isStr(r.translit)) a.appendChild(el('div', 'tr', r.translit.trim()));
+  if (isStr(r.sens)) a.appendChild(el('div', '', '« ' + r.sens.trim() + ' »'));
+  const kv = el('div', 'p-kv');
+  const add = (lab, val, he) => { if (!isStr(val)) return; const s = el('span'); s.append(lab + ' : '); s.appendChild(he ? pHe('b', '', val.trim()) : el('b', '', val.trim())); kv.appendChild(s); };
+  add('Racine', r.racine, true); add('Binyan', r.binyan, true); if (full) add('Forme', r.analyse, false);
+  a.appendChild(kv); out.appendChild(a);
+  if (isStr(o.piege)){ const t = el('div', 'p-trap'); t.appendChild(el('b', '', '⚠️ Piège : ')); t.append(o.piege.trim()); out.appendChild(t); }
+  const ph = o.phrase, pm = ph ? pArr(ph.mots).filter(x => x && isStr(x.mot)) : [];
+  if (pm.length){
+    out.appendChild(el('div', 'lab', 'La phrase par ses racines'));
+    if (isStr(pDec.ctx)) out.appendChild(pHe('div', 'p-ctxshow', pDec.ctx));
+    const me = bare(pDec.q).replace(/[^א-ת]/g, ''), c = el('div', 'p-chips p-chain');
+    pm.forEach(x => { const hasR = pKey(x.racine).length >= 2 && !/^\(/.test(pS(x.racine));
+      const isMe = bare(x.mot).replace(/[^א-ת]/g, '') === me;
+      const b = hasR ? el('button') : el('div'); if (hasR){ b.type = 'button'; b.title = 'Déplier ' + pS(x.racine); b.onclick = () => { $('p-rac').value = pS(x.racine); pSetVol('2'); pAsk2(); }; }
+      b.className = isMe ? 'me' : hasR ? '' : 'gr';
+      b.appendChild(pHe('b', '', x.mot.trim())); b.appendChild(pHe('i', '', isStr(x.racine) ? pS(x.racine) : '·')); if (isStr(x.sens)) b.appendChild(el('span', '', x.sens.trim()));
+      c.appendChild(b); });
+    out.appendChild(c);
+    if (isStr(ph.suite)){ const fl = el('div', 'p-fil'); fl.appendChild(el('div', 'st', '🧵 L’enfilade des racines')); fl.appendChild(el('div', '', ph.suite.trim())); out.appendChild(fl); }
+    if (isStr(ph.traduction)) out.appendChild(el('div', 'curfr', '« ' + ph.traduction.trim() + ' »'));
+    if (full && isStr(ph.lecture)) out.appendChild(el('div', 'note', ph.lecture.trim()));
+  }
+  if (pKey(r.racine).length >= 2){
+    const row = el('div', 'row');
+    row.appendChild(pBtn('Déplier ' + pDots(r.racine) + ' →', 'cl', () => { $('p-rac').value = pDots(r.racine); pSetVol('2'); pAsk2(); }));
+    row.appendChild(pBtn('Travailler cette racine dans l’Atelier', 'ghost', () => pGoRoot(r.racine, 'w')));
+    out.appendChild(row);
+  }
+}
+function pPrompt1a(w, ctx){
+  return 'Tu es professeur d’hébreu pour des francophones. Méthode du Shorashon : pour retrouver la racine d’un mot vu dans un texte, souvent SANS nikoud, on ne garde que ses lettres RÉELLES, '
+    + 'c’est-à-dire les lettres de la racine qui ne tombent jamais. On met de côté : les préfixes de conjugaison ou de nom (א ת י נ מ ה, הת du hitpael), les particules accolées (ה ו ב כ ל מ ש), les suffixes, '
+    + 'les lettres de voyelle (ו י, parfois א ה), et les lettres FAIBLES de la racine même quand elles sont visibles : נ initial, י ou ו initial ou médian, ה final (elles seront remises par le calcul). '
+    + 'Une lettre géminée ne compte qu’une fois. Attention à la métathèse du hitpael (הִסְתַּדֵּר : ת après la sifflante) et au ת assimilé (הִטַּהֵר).\n'
+    + 'Mot : «' + w + '»' + (ctx ? '\nPhrase où il apparaît : «' + ctx + '»' : '') + '\n'
+    + 'Réponds uniquement en JSON : {"mot": "le mot tel qu’écrit", "lettres": [{"l": "une seule lettre", "role": "prefixe|solide|voyelle|faible|suffixe", "note": "explication très courte en français"}], '
+    + '"chapitres": [{"lettres": "les lettres réelles, sans points, ex. גל", "pourquoi": "lecture principale, ou : si telle lettre fait partie de la racine"}]}\n'
+    + '"lettres" suit l’ordre du mot, une entrée par lettre ("solide" = lettre réelle). "chapitres" : 1 à 3 ensembles de lettres réelles ; le premier est la lecture principale ; ajoute un autre chapitre seulement si une lettre peut être lue soit comme préfixe soit comme lettre de la racine (ex. מציע : צע, et מצע si מ est radicale).';
+}
+function pPrompt1b(w, ctx, o1, chs){
+  const list = chs.map(c => 'Chapitre ' + [...pKey(c.lettres)].join(' ') + ' : ' + c.cands.map(pDots).join(', ')).join('\n');
+  return 'Tu es professeur d’hébreu pour des francophones. Méthode du Shorashon : on a retrouvé les lettres réelles du mot «' + w + '» et calculé TOUTES les racines candidates de chaque chapitre '
+    + '(lettre faible remise devant, au milieu ou à la fin, redoublement). Teste CHAQUE candidate contre le mot : existe-t-elle en hébreu ? peut-elle donner exactement cette forme (avec les préfixes, suffixes et lettres de voyelle repérés) ? Une seule doit rester, sauf vraie ambiguïté.\n'
+    + 'Lettres repérées : ' + pArr(o1.lettres).map(x => x.l + ' = ' + x.role).join(', ') + '\n' + list + '\n'
+    + (ctx ? 'Phrase où il apparaît : «' + ctx + '»\n' : '')
+    + 'Réponds uniquement en JSON : {"candidats": [{"racine": "ex. ג.ל.ה", "existe": true ou false, "sens": "sens principal en français si elle existe", "verdict": "retenue|possible|ecartee", "pourquoi": "une phrase : pourquoi elle colle ou non au mot"}], '
+    + '"reponse": {"forme": "le mot avec nikoud complet", "translit": "prononciation israélienne en lettres françaises", "racine": "ex. ש.מ.ע", "binyan": "פָּעַל, נִפְעַל, פִּעֵל, פֻּעַל, הִפְעִיל, הֻפְעַל, הִתְפַּעֵל, ou nom, adjectif, adverbe, particule", "analyse": "temps, personne, ou type de nom, en français", "sens": "le sens ici, en français"}, '
+    + '"piege": "si une lettre de la racine a disparu, ou si une autre lecture (y compris הֲ interrogatif, article, autre chapitre) est tentante, l’expliquer en 1 ou 2 phrases ; sinon chaîne vide"'
+    + (ctx ? ', "phrase": {"mots": [{"mot": "chaque mot de la phrase, dans l’ordre, avec nikoud complet", "racine": "ex. כ.ת.ב ; chaîne vide pour un petit mot grammatical ; origine entre parenthèses pour un emprunt ou un nom étranger", "sens": "sens ici, 1 à 4 mots en français"}], '
+      + '"suite": "l’enfilade des racines porteuses de sens, dans l’ordre de la phrase, en français, avec des →", "traduction": "traduction française naturelle de la phrase", '
+      + '"lecture": "1 ou 2 phrases : comment l’enfilade des racines donne le sens de la phrase, et ce que la grammaire précise"}' : '')
+    + '}\n"candidats" : une entrée pour CHAQUE candidate de la liste, dans le même ordre, sans en ajouter. Seulement des racines et des sens réellement attestés, nikoud exact. '
+    + 'Si c’est un nom propre ou un emprunt sans racine hébraïque, dis-le dans "piege", mets toutes les candidates en "ecartee" et "racine": "".';
+}
+async function pAsk1(){
+  const w = $('p-mot').value.trim(), ctx = $('p-ctx').value.trim();
+  if (!sample || pBusy[1] || !w) return;
+  if (!/[א-ת]/.test(w)){ pErr[1] = 'Écrivez un mot en lettres hébraïques.'; pRender(); return; }
+  pBusy[1] = 1; pErr[1] = ''; pRender();
+  try {
+    const o1 = await sample.json(pPrompt1a(w, ctx), { modelTier: 'default', cache: false });
+    const chs = pArr(o1 && o1.chapitres).filter(c => c && isStr(c.lettres)).slice(0, 3).map(c => ({ lettres: pKey(c.lettres), pourquoi: pS(c.pourquoi), cands: pCands(c.lettres) })).filter(c => c.cands.length);
+    if (!chs.length) throw new Error('lettres réelles introuvables');
+    pBusy[1] = 2; pRender();
+    const o2 = await sample.json(pPrompt1b(w, ctx, o1, chs), { modelTier: 'default', cache: false });
+    if (!o2 || !o2.reponse) throw new Error('réponse inattendue');
+    const o = Object.assign({}, o2, { mot: pS(o1.mot) || w, lettres: pArr(o1.lettres), chapitres: chs });
+    pDec = { q: w, ctx, o, d: new Date().toISOString().slice(0, 10) }; store.set('pdec', pDec);
+    pKeep(w, o);
+  } catch (e) { pErr[1] = 'Claude n’a pas pu répondre : ' + ((e && e.message) || e); }
+  pBusy[1] = false; pRender();
+}
+$('p-1').onsubmit = e => { e.preventDefault(); pAsk1(); };
+function pKeep(w, o){
+  const r = o.reponse || {}; if (pKey(r.racine).length < 2) return;
+  const k = bare(w).replace(/\s+/g, '');
+  const i = pMots.findIndex(m => bare(m.mot).replace(/\s+/g, '') === k);
+  const m = { id: i >= 0 ? pMots[i].id : uid(), mot: bare(w), forme: pS(r.forme), racine: pDots(r.racine), binyan: pS(r.binyan), sens: pS(r.sens), lv: i >= 0 ? pMots[i].lv || 0 : 0, due: i >= 0 ? pMots[i].due || today() : today() };
+  if (i >= 0) pMots[i] = m; else pMots.unshift(m);
+  store.set('pmots', pMots); pCount();
+}
+
+/* ----- volet 2 : déplier une racine ----- */
+function pRender2(){
+  const out = $('p-2out'); out.innerHTML = '';
+  pNoClaude(out);
+  if (pBusy[2]){ out.appendChild(pWait('Claude déplie la racine…')); return; }
+  if (pErr[2]) out.appendChild(el('div', 'err', pErr[2]));
+  if (!pDep || !pDep.o){ out.appendChild(el('p', 'empty', root ? 'Écrivez une racine, ou dépliez celle de l’Atelier : ' + dash(root) + '.' : 'Écrivez une racine, par exemple כתב, יצע ou גלה.')); return; }
+  const o = pDep.o, rk = pDep.r;
+  const hd = el('div', 'p-head'); hd.appendChild(pHe('span', 'x-root', pS(o.racine) || pDots(rk)));
+  if (isStr(o.image)) hd.appendChild(el('span', 'p-img', 'Sens premier : ' + o.image.trim()));
+  out.appendChild(hd);
+  const full = pVueOn(), bs = pArr(o.binyanim).filter(b => b && isStr(b.forme));
+  if (!full && bs.length){ out.appendChild(el('div', 'lab', 'Les sens')); const c = el('div', 'p-chips'); bs.forEach(b => { const d = el('div'); d.appendChild(pHe('b', '', b.forme.trim())); d.appendChild(el('span', '', pS(b.sens))); c.appendChild(d); }); out.appendChild(c); }
+  if (full && bs.length){
+    out.appendChild(el('div', 'lab', 'Les sens, binyan par binyan'));
+    const wrap = el('div', 'p-twrap'), t = el('table', 'p-tab'), th = el('tr');
+    ['Binyan', 'Forme', 'Sens', 'Exemple'].forEach(x => th.appendChild(el('th', '', x))); t.appendChild(th);
+    bs.forEach(b => { const tr = el('tr');
+      tr.appendChild(pHe('td', 'h', pS(b.binyan))); tr.appendChild(pHe('td', 'h', b.forme.trim())); tr.appendChild(el('td', '', pS(b.sens)));
+      const td = el('td'); if (isStr(b.ex_he)){ const hx = pHe('span', 'hx', b.ex_he.trim()); hx.style.cursor = 'pointer'; hx.title = 'Écouter'; hx.onclick = () => pSay(b.ex_he); td.appendChild(hx); } if (isStr(b.ex_fr)) td.appendChild(el('span', 'fx', b.ex_fr.trim()));
+      tr.appendChild(td); t.appendChild(tr); });
+    wrap.appendChild(t); out.appendChild(wrap);
+  }
+  const chips = (title, list, he, fr, onclick) => { const l = pArr(list).filter(x => x && isStr(x[he])); if (!l.length) return;
+    out.appendChild(el('div', 'lab', title)); const c = el('div', 'p-chips');
+    l.forEach(x => { const b = onclick ? el('button') : el('div'); if (onclick){ b.type = 'button'; b.onclick = () => onclick(x); } else { b.style.cursor = 'pointer'; b.title = 'Écouter'; b.onclick = () => pSay(x[he]); }
+      b.appendChild(pHe('b', '', x[he].trim())); if (isStr(x[fr])) b.appendChild(el('span', '', x[fr].trim())); c.appendChild(b); });
+    out.appendChild(c); };
+  chips('Les mots qui en viennent', o.derives, 'he', 'fr');
+  if (full){ chips('Expressions', o.expressions, 'he', 'fr'); chips('Noms propres', o.noms_propres, 'he', 'fr'); }
+  const hom = pArr(o.homonymes).filter(x => x && isStr(x.sens));
+  if (hom.length){ const t = el('div', 'p-trap'); t.appendChild(el('b', '', '⚠️ Mêmes lettres, autre sens : '));
+    t.append(hom.map(x => x.sens.trim() + (isStr(x.exemple) ? ' (' + x.exemple.trim() + ')' : '')).join(' ; ')); out.appendChild(t); }
+  if (full) chips('Racines voisines (deux lettres en commun, sens proche) · clique pour déplier', o.voisines, 'racine', 'sens', x => { $('p-rac').value = x.racine; pAsk2(); });
+  const st = pArr(o.fil_etapes).filter(isStr);
+  if (st.length || isStr(o.fil)){ const f = el('div', 'p-fil'); f.appendChild(el('div', 'st', '🧵 Fil du sens' + (st.length ? ' : ' + st.map(s => s.trim()).join(' → ') : '')));
+    if (isStr(o.fil)) f.appendChild(el('div', '', o.fil.trim())); out.appendChild(f); }
+  const row = el('div', 'row');
+  row.appendChild(pBtn('Travailler dans l’Atelier', 'cl', () => pGoRoot(rk, 'w')));
+  row.appendChild(pBtn('🪜 Escalier', 'ghost', () => pGoRoot(rk, 'e')));
+  row.appendChild(pBtn('✏️ Trous', 'ghost', () => pGoRoot(rk, 'q')));
+  if (hom.length) row.appendChild(pBtn('🔀 Confusion', 'ghost', () => pGoRoot(rk, 'x')));
+  out.appendChild(row);
+}
+function pPrompt2(r){
+  return 'Tu es professeur d’hébreu pour des francophones. Déplie la racine ' + pDots(r) + ' : tous ses sens, et ce qui les relie (le « fil du sens »).\n'
+    + 'Réponds uniquement en JSON : {"racine": "' + pDots(r) + '", "image": "le sens premier, concret, en quelques mots", '
+    + '"binyanim": [{"binyan": "פָּעַל, נִפְעַל, פִּעֵל, פֻּעַל, הִפְעִיל, הֻפְעַל ou הִתְפַּעֵל", "forme": "3e pers. masc. sing. du passé avec nikoud", "sens": "sens en français ; préciser biblique, moderne ou figuré si utile", "ex_he": "courte phrase d’exemple avec nikoud complet", "ex_fr": "sa traduction"}], '
+    + '"derives": [{"he": "nom ou adjectif avec nikoud", "fr": "sens"}], "expressions": [{"he": "expression figée avec nikoud", "fr": "sens"}], "noms_propres": [{"he": "nom avec nikoud", "fr": "ce qu’il veut dire"}], '
+    + '"homonymes": [{"sens": "autre sens sans lien avec le premier", "exemple": "mot hébreu avec nikoud"}], "voisines": [{"racine": "ex. ג.ד.ע", "sens": "sens"}], '
+    + '"fil_etapes": ["étape courte", "…"], "fil": "2 ou 3 phrases qui racontent comment le sens se déplie, en citant les mots hébreux avec nikoud"}\n'
+    + 'Règles : seulement les binyanim réellement en usage ; "derives" 6 à 12, du plus courant au plus rare ; "expressions" 0 à 3 ; "noms_propres" 0 à 4 ; '
+    + '"homonymes" seulement si la même suite de lettres porte un sens sans lien (sinon liste vide) ; "voisines" 0 à 4 racines qui partagent deux lettres solides et un sens proche ; '
+    + '"fil_etapes" 3 à 6 étapes, du sens premier aux sens les plus éloignés. Seulement des sens attestés, nikoud exact ; si un lien entre deux sens est discuté, dis-le.';
+}
+async function pAsk2(){
+  const r = pKey($('p-rac').value);
+  if (!sample || pBusy[2]) return;
+  if (r.length < 2 || r.length > 5){ pErr[2] = 'Écrivez une racine de 2 à 5 lettres, par exemple כתב.'; pRender(); return; }
+  pBusy[2] = true; pErr[2] = ''; pRender();
+  try {
+    const o = await sample.json(pPrompt2(r), { modelTier: 'default', cache: false });
+    if (!o || !Array.isArray(o.binyanim)) throw new Error('réponse inattendue');
+    pDep = { r, o, d: new Date().toISOString().slice(0, 10) }; store.set('pdep', pDep);
+  } catch (e) { pErr[2] = 'Claude n’a pas pu répondre : ' + ((e && e.message) || e); }
+  pBusy[2] = false; pRender();
+}
+$('p-2').onsubmit = e => { e.preventDefault(); if (!$('p-rac').value.trim() && root) $('p-rac').value = dash(root); pAsk2(); };
+
+/* ----- volet 3 : lire un texte par ses racines ----- */
+const P_MAX = 900;
+function pTn(){ const n = $('p-txt').value.length, l = $('p-txt').value.split('\n').filter(x => x.trim()).length; $('p-tn').textContent = n ? n + ' / ' + P_MAX + ' caractères · ' + l + ' ligne' + (l > 1 ? 's' : '') : ''; }
+$('p-txt').addEventListener('input', pTn);
+function pRender3(){
+  const out = $('p-3out'); out.innerHTML = '';
+  if (pTxt && isStr(pTxt.t) && !$('p-txt').value) { $('p-txt').value = pTxt.t; pTn(); }
+  $('p-pdf').hidden = !(downloads && pTxt && pTxt.o);
+  pNoClaude(out);
+  if (pBusy[3]){ out.appendChild(pWait('Claude lit le texte par ses racines… (20 à 40 secondes)')); return; }
+  if (pErr[3]) out.appendChild(el('div', 'err', pErr[3]));
+  if (!pTxt || !pTxt.o){ out.appendChild(el('p', 'empty', 'Collez quelques lignes d’un texte que vous travaillez : un récit, un article, un passage biblique.')); return; }
+  const o = pTxt.o;
+  const ms = pArr(o.mots).filter(m => m && isStr(m.mot));
+  if (ms.length){
+    out.appendChild(el('div', 'lab', '1 · Les mots et leurs racines'));
+    const wrap = el('div', 'p-twrap'), t = el('table', 'p-tab'), th = el('tr');
+    ['Mot', 'Racine', 'Sens ici, et le fil du sens'].forEach(x => th.appendChild(el('th', '', x))); t.appendChild(th);
+    ms.forEach(m => { const tr = el('tr'); const w = pHe('td', 'h', m.mot.trim()); w.style.cursor = 'pointer'; w.title = 'Écouter'; w.onclick = () => pSay(m.mot); tr.appendChild(w);
+      const rc = pHe('td', 'h', pS(m.racine)); if (pKey(m.racine).length >= 2 && !/^\(/.test(pS(m.racine))){ rc.style.cursor = 'pointer'; rc.style.color = 'var(--root)'; rc.title = 'Déplier cette racine'; rc.onclick = () => { $('p-rac').value = pS(m.racine); pSetVol('2'); pAsk2(); }; }
+      tr.appendChild(rc);
+      const td = el('td', '', pVueOn() ? pS(m.fil) : pS(m.fil).split(/[;→]/)[0].trim()); if (pVueOn() && isStr(m.piege)) td.appendChild(el('span', 'pg', '⚠️ ' + m.piege.trim())); tr.appendChild(td);
+      t.appendChild(tr); });
+    wrap.appendChild(t); out.appendChild(wrap);
+    out.appendChild(el('span', 'hint', 'Cliquez sur un mot pour l’écouter, sur une racine pour la déplier.'));
+  }
+  const np = pArr(o.noms_propres).filter(x => x && isStr(x.nom));
+  if (pVueOn() && np.length){ out.appendChild(el('div', 'lab', 'Les noms propres')); const c = el('div', 'p-chips');
+    np.forEach(x => { const d = el('div'); d.appendChild(pHe('b', '', x.nom.trim())); d.appendChild(el('span', '', [pS(x.racine), pS(x.sens)].filter(Boolean).join(' · '))); c.appendChild(d); }); out.appendChild(c); }
+  out.appendChild(el('div', 'lab', '2 · Ce que la suite des racines dessine'));
+  if (isStr(o.suite)){ const f = el('div', 'p-fil'); f.appendChild(el('div', '', o.suite.trim())); out.appendChild(f); }
+  const ob = pArr(o.observations).filter(x => x && isStr(x.texte));
+  if (ob.length){ const ol = el('ol', 'p-obs'); ob.forEach(x => { const li = el('li'); if (isStr(x.titre)) li.appendChild(el('b', '', x.titre.trim())); li.append(x.texte.trim()); ol.appendChild(li); }); out.appendChild(ol); }
+  if (isStr(o.resume)) out.appendChild(el('div', 'note', o.resume.trim()));
+}
+function pPrompt3(t){
+  return 'Tu es professeur d’hébreu pour des francophones. Lis ce texte PAR SES RACINES. Pour chaque mot porteur de sens (laisse de côté les petits mots grammaticaux : את, של, על, כי, אשר, ש, ו, ה, ב, ל, כ, מ seuls, les pronoms, היה quand il est simple copule), '
+    + 'donne sa racine et le fil de son sens. Puis montre ce que la suite des racines dessine : racine répétée ou mot directeur (Leitwort), oppositions, jeux de mots, ce que le passage annonce.\n'
+    + 'Texte :\n«' + t + '»\n'
+    + 'Réponds uniquement en JSON : {"mots": [{"mot": "le mot du texte avec nikoud complet", "racine": "ex. ג.ל.ה ; pour un mot sans racine hébraïque, l’origine entre parenthèses, ex. (akkadien)", '
+    + '"fil": "le sens ici, puis le fil du sens avec des →, en citant 1 ou 2 mots de la même famille avec nikoud", "piege": "homonyme ou fausse piste à connaître, sinon chaîne vide"}], '
+    + '"noms_propres": [{"nom": "avec nikoud", "racine": "ex. ד.י.נ", "sens": "ce que le nom veut dire"}], '
+    + '"suite": "la chaîne des racines dans l’ordre du texte, en français, avec des → (ex. régner → dévaster → exiler…)", '
+    + '"observations": [{"titre": "ex. Le mot directeur est ג.ל.ה", "texte": "2 ou 3 phrases"}], '
+    + '"resume": "1 ou 2 phrases : ce que les racines donnent (thème, tension, enjeu) et ce que la grammaire précise"}\n'
+    + 'Règles : "mots" dans l’ordre du texte, une racine répétée apparaît à chaque fois ; les noms propres vont dans "noms_propres" et pas dans "mots" ; "observations" 2 à 4, seulement ce que le texte montre vraiment ; nikoud exact ; si un lien est discuté, dis-le.';
+}
+async function pAsk3(){
+  const t = $('p-txt').value.trim();
+  if (!sample || pBusy[3] || !t) return;
+  if (t.length > P_MAX || t.split('\n').filter(x => x.trim()).length > 8){ pErr[3] = 'Le passage est trop long : 8 lignes et ' + P_MAX + ' caractères au plus.'; pRender(); return; }
+  if (!/[א-ת]/.test(t)){ pErr[3] = 'Collez un texte en hébreu.'; pRender(); return; }
+  pBusy[3] = true; pErr[3] = ''; pRender();
+  try {
+    const o = await sample.json(pPrompt3(t), { modelTier: 'complex', cache: false });
+    if (!o || !Array.isArray(o.mots)) throw new Error('réponse inattendue');
+    pTxt = { t, o, d: new Date().toISOString().slice(0, 10) }; store.set('ptxt', pTxt);
+  } catch (e) { pErr[3] = 'Claude n’a pas pu répondre : ' + ((e && e.message) || e); }
+  pBusy[3] = false; pRender();
+}
+$('p-3').onsubmit = e => { e.preventDefault(); pAsk3(); };
+function pPdfBlocks(list){
+  const o = list[0].o, T = (tag, css, txt, dir) => { const e = document.createElement(tag); e.style.cssText = css; if (dir) e.dir = dir; e.textContent = txt; return e; };
+  const F = '"IBM Plex Sans",sans-serif', H = '"Frank Ruhl Libre",serif', out = [];
+  const head = document.createElement('div');
+  head.appendChild(T('div', 'font:700 26px ' + F + ';color:#1f2a44', 'Lire par les racines'));
+  head.appendChild(T('div', 'font:14px ' + F + ';color:#667;margin:4px 0 10px', new Date().toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }) + ' · Mishpatim · Par le mot'));
+  head.appendChild(T('div', 'font:20px/1.7 ' + H + ';color:#111;text-align:right;background:#f6efe2;border-right:4px solid #c99a4e;padding:8px 12px;white-space:pre-wrap', list[0].t, 'rtl'));
+  out.push(head);
+  out.push(T('div', 'font:600 16px ' + F + ';color:#7a4a12;margin:18px 0 6px', '1 · Les mots et leurs racines'));
+  pArr(o.mots).filter(m => m && isStr(m.mot)).forEach(m => {
+    const r = document.createElement('div'); r.style.cssText = 'display:flex;gap:12px;align-items:baseline;padding:6px 2px;border-bottom:1px solid #e6dcc8';
+    r.appendChild(T('div', 'flex:none;width:130px;font:500 20px ' + H + ';text-align:right', m.mot.trim(), 'rtl'));
+    r.appendChild(T('div', 'flex:none;width:80px;font:18px ' + H + ';color:#0e6a60;text-align:right', pS(m.racine), 'rtl'));
+    r.appendChild(T('div', 'flex:1;font:14px/1.45 ' + F + ';color:#223', pS(m.fil) + (isStr(m.piege) ? '  ⚠️ ' + m.piege.trim() : '')));
+    out.push(r);
+  });
+  const np = pArr(o.noms_propres).filter(x => x && isStr(x.nom));
+  if (np.length){ out.push(T('div', 'font:600 16px ' + F + ';color:#7a4a12;margin:16px 0 6px', 'Les noms propres'));
+    np.forEach(x => out.push(T('div', 'font:15px/1.5 ' + F + ';color:#223;padding:2px 0', x.nom.trim() + ' — ' + [pS(x.racine), pS(x.sens)].filter(Boolean).join(' · ')))); }
+  out.push(T('div', 'font:600 16px ' + F + ';color:#7a4a12;margin:18px 0 6px', '2 · Ce que la suite des racines dessine'));
+  if (isStr(o.suite)) out.push(T('div', 'font:15px/1.5 ' + F + ';background:#fff7e6;border:1px solid #ecd3a3;border-radius:6px;padding:8px 12px;color:#4a3410', o.suite.trim()));
+  pArr(o.observations).filter(x => x && isStr(x.texte)).forEach((x, i) => {
+    const d = document.createElement('div'); d.style.cssText = 'margin:8px 0;font:15px/1.5 ' + F + ';color:#223';
+    d.appendChild(T('div', 'font-weight:600', (i + 1) + '. ' + pS(x.titre))); d.appendChild(T('div', '', x.texte.trim())); out.push(d); });
+  if (isStr(o.resume)) out.push(T('div', 'font:15px/1.5 ' + F + ';background:#eef1f8;border-radius:6px;padding:8px 12px;margin-top:8px;color:#223', o.resume.trim()));
+  return out;
+}
+$('p-pdf').onclick = () => { if (pTxt && pTxt.o) makePdf([pTxt], 'Lire par les racines', 'lire-par-les-racines', $('p-pdf'), $('p-tn'), pPdfBlocks); };
+
+/* ----- volet 4 : mes mots décodés ----- */
+function pRender4(){
+  const out = $('p-4out'); out.innerHTML = '';
+  if (!pMots.length){ out.appendChild(el('p', 'empty', 'Aucun mot pour l’instant : les mots que vous décodez au volet 1 arrivent ici.')); return; }
+  const due = pDue();
+  if (pQ && pQ.m){
+    const m = pQ.m, c = el('div', 'p-quiz');
+    c.appendChild(el('div', 'rvq', 'De quelle racine vient ce mot ?'));
+    c.appendChild(pHe('div', 'q', m.mot));
+    if (!pQ.shown){
+      const f = document.createElement('form'); f.className = 'row'; f.style.justifyContent = 'center';
+      const i = el('input'); i.lang = 'he'; i.dir = 'rtl'; i.maxLength = 12; i.placeholder = 'ש.מ.ע'; i.setAttribute('aria-label', 'Racine');
+      const b = el('button', 'pri', 'Vérifier'); b.type = 'submit';
+      f.onsubmit = e => { e.preventDefault(); pQ.ok = pKey(i.value) === pKey(m.racine); pQ.ans = i.value.trim(); pQ.shown = true; pRender(); };
+      f.append(i, b, pBtn('Je ne sais pas', 'ghost', () => { pQ.ok = false; pQ.ans = ''; pQ.shown = true; pRender(); }));
+      c.appendChild(f); setTimeout(() => i.focus(), 0);
+    } else {
+      c.appendChild(el('div', pQ.ok ? 'p-ok' : 'p-ko', pQ.ok ? '✔ Oui : ' + m.racine : (pQ.ans ? '✘ Non (' + pQ.ans + ')' : '') + ' La racine est ' + m.racine + '.'));
+      const a = el('div', 'p-kv'); if (m.forme){ const s = el('span'); s.appendChild(pHe('b', '', m.forme)); a.appendChild(s); } if (m.binyan) a.appendChild(el('span', '', m.binyan)); if (m.sens) a.appendChild(el('span', '', '« ' + m.sens + ' »'));
+      c.appendChild(a);
+      const b = el('div', 'rvbtns');
+      b.appendChild(pBtn('🔊', '', () => pSay(m.forme || m.mot), 'Écouter'));
+      b.appendChild(pBtn('↻ À revoir', '', () => pGrade(m, false)));
+      b.appendChild(pBtn('✔ Je connais', 'pri', () => pGrade(m, true)));
+      b.appendChild(pBtn('Déplier ' + m.racine, 'ghost', () => { $('p-rac').value = m.racine; pQ = null; pSetVol('2'); pAsk2(); }));
+      c.appendChild(b);
+    }
+    c.appendChild(pBtn('Arrêter le jeu', 'small ghost', () => { pQ = null; pRender(); }));
+    out.appendChild(c);
+  } else {
+    const row = el('div', 'row');
+    row.appendChild(pBtn(due.length ? '🎯 Retrouver la racine (' + due.length + ' à revoir)' : '🎯 Retrouver la racine (tout revoir)', 'pri', () => pNextQ()));
+    row.appendChild(el('span', 'hint', pMots.length + ' mot' + (pMots.length > 1 ? 's' : '') + ' décodé' + (pMots.length > 1 ? 's' : '')));
+    out.appendChild(row);
+  }
+  pMots.forEach(m => {
+    const d = el('div', 'p-mot');
+    const h = pHe('div', 'mh', m.mot + (m.forme ? '  ·  ' + m.forme : '')); d.appendChild(h);
+    d.appendChild(el('div', 'mf', [m.racine, m.binyan, m.sens].filter(Boolean).join(' · ') + ' · niveau ' + (m.lv || 0) + '/5'));
+    const a = el('div', 'ma');
+    a.appendChild(pBtn('🔊', '', () => pSay(m.forme || m.mot), 'Écouter'));
+    a.appendChild(pBtn('Revoir', '', () => { $('p-mot').value = m.mot; pSetVol('1'); pAsk1(); }, 'Décoder à nouveau'));
+    a.appendChild(pBtn('✕', 'ghost', () => { pMots = pMots.filter(x => x.id !== m.id); store.set('pmots', pMots); pRender(); }, 'Retirer'));
+    d.appendChild(a); out.appendChild(d);
+  });
+}
+function pNextQ(){
+  const due = pDue(), pool = due.length ? due : pMots;
+  if (!pool.length){ pQ = null; pRender(); return; }
+  let m = pool[pick(pool.length)]; if (pQ && pQ.m && pool.length > 1 && m.id === pQ.m.id) m = pool[(pool.indexOf(m) + 1) % pool.length];
+  pQ = { m, shown: false, ok: false }; pRender();
+}
+function pGrade(m, ok){
+  const x = pMots.find(y => y.id === m.id); if (x){ if (ok){ x.lv = Math.min(5, (x.lv || 0) + 1); x.due = addDays(GAPS[x.lv]); } else { x.lv = 0; x.due = today(); } store.set('pmots', pMots); }
+  pNextQ();
+}
+// ↺ Nouvelle recherche : vide le champ, le résultat et l'erreur du volet (les mots décodés restent dans « Mes mots »)
+function pNew(v){
+  if (pBusy[v]) return;
+  pErr[v] = '';
+  if (v === 1){ pDec = null; store.set('pdec', null); $('p-mot').value = ''; $('p-ctx').value = ''; }
+  if (v === 2){ pDep = null; store.set('pdep', null); $('p-rac').value = ''; }
+  if (v === 3){ pTxt = null; store.set('ptxt', null); $('p-txt').value = ''; pTn(); }
+  pRender(); $(['', 'p-mot', 'p-rac', 'p-txt'][v]).focus();
+}
+$('p-new1').onclick = () => pNew(1); $('p-new2').onclick = () => pNew(2); $('p-new3').onclick = () => pNew(3);
+pSetVue(pVue);
+pSetVol(pVol);
+
 lock(false);
 const noClaude = setTimeout(() => { if (!sample) $('noclaude').hidden = false; }, 4000);
 if (window.claude && claude.use){
-  claude.use('sample').then(s => { sample = avecNorme(s); if (s){ clearTimeout(noClaude); $('noclaude').hidden = true; } else $('noclaude').hidden = false; lock(false); crBtns(); thBtns(); esBtns(); qBtns(); if (!$('sp-e').hidden) esRender(); if (!$('sp-x').hidden) xRender(); }).catch(() => { $('noclaude').hidden = false; });
-  claude.use('downloads').then(d => { downloads = d; $('dl').hidden = !d; $('dlp').hidden = !d; renderMyRoots(); crRenderHist(); esBtns(); qBtns(); }).catch(() => {});
+  claude.use('sample').then(s => { sample = avecNorme(s); if (s){ clearTimeout(noClaude); $('noclaude').hidden = true; } else $('noclaude').hidden = false; lock(false); crBtns(); thBtns(); esBtns(); qBtns(); if (!$('sp-e').hidden) esRender(); if (!$('sp-x').hidden) xRender(); pRender(); }).catch(() => { $('noclaude').hidden = false; });
+  claude.use('downloads').then(d => { downloads = d; $('dl').hidden = !d; $('dlp').hidden = !d; renderMyRoots(); crRenderHist(); esBtns(); qBtns(); pRender(); }).catch(() => {});
 } else { $('noclaude').hidden = false; }
 </script>
 <script id="t-cahier" type="application/json">[{"id":1,"heb":"סֵרִיָּה א׳","titre":"Thèmes variés I","phrases":[{"h":"הִיא אָמְרָה כִּי הַמַּצָּב קָשֶׁה.","f":"Elle a dit que la situation est difficile.","i":"הִיא = elle / אָמְרָה = a dit / מַּצָּב = situation / קָשֶׁה = difficile","t":"Politique"},{"h":"הַשָּׂעִיר נִשְׁלַח אֶל הַמִּדְבָּר.","f":"Le bouc a été envoyé vers le désert.","i":"שָּׂעִיר = bouc / נִשְׁלַח = a été envoyé (nif'al) / מִּדְבָּר = désert","t":"Aharei Mot"},{"h":"הַשְּׁתַקָּנוּת שֶׁלּוֹ הִפְתִּיעָה אוֹתִי.","f":"Son mutisme m'a surpris.","i":"שְּׁתַקָּנוּת = mutisme (inventé par Rachi) / הִפְתִּיעָה = a surpris / אוֹתִי = moi","t":"Mots de Rachi"},{"h":"הַמִּלִּים הַקְּצָרוֹת נִכְתָּבוֹת בְּלִי נִיקּוּד.","f":"Les mots courts s'écrivent sans vocalisation.","i":"מִּלִּים קְּצָרוֹת = mots courts / נִכְתָּבוֹת = s'écrivent (nif'al) / בְּלִי = sans / נִיקּוּד = vocalisation","t":"Lettres finales"},{"h":"אֲנַחְנוּ לֹא יְכוֹלִים לְחַכּוֹת יוֹתֵר.","f":"Nous ne pouvons plus attendre.","i":"אֲנַחְנוּ = nous / יְכוֹלִים = pouvons / לְחַכּוֹת = attendre / יוֹתֵר = plus / davantage","t":"Presse"},{"h":"לֵב הָעָם הוּא חָזָק.","f":"Le cœur du peuple est fort.","i":"לֵב = cœur / הָעָם = du peuple / חָזָק = fort","t":"Jour du Souvenir"},{"h":"הַשֹּׁרֶשׁ שֶׁל הַמִּלָּה הוּא ש-ל-ח.","f":"La racine du mot est sh-l-kh.","i":"שֹּׁרֶשׁ = racine / מִּלָּה = mot","t":"Morphologie"},{"h":"הַמִּלָּה קַמְצָנוּת פֵּירוּשָׁהּ אָדָם שֶׁאֵינוֹ נוֹתֵן.","f":"Le mot avarice désigne quelqu'un qui ne donne pas.","i":"קַמְצָנוּת = avarice (Rachi) / פֵּירוּשָׁהּ = son sens est / אֵינוֹ נוֹתֵן = ne donne pas","t":"Mots de Rachi"},{"h":"אַתֶּם תִּהְיוּ קְדוֹשִׁים בְּכָל דְּרָכֵיכֶם.","f":"Vous serez saints dans tous vos chemins.","i":"אַתֶּם = vous / תִּהְיוּ = serez / קְדוֹשִׁים = saints / דְּרָכֵיכֶם = vos chemins","t":"Kedochim"},{"h":"הַמִּלְחָמָה לֹא תִּסְתַּיֵּם לְלֹא שָׁלוֹם.","f":"La guerre ne se terminera pas sans paix.","i":"מִּלְחָמָה = guerre / תִּסְתַּיֵּם = se terminera (hitpa'el) / לְלֹא = sans","t":"Presse — Iran"},{"h":"נֵרוֹת מוּדְלָקִים לְזֵכֶר כָּל הַחַיָּלִים.","f":"Des bougies sont allumées en mémoire de tous les soldats.","i":"נֵרוֹת = bougies / מוּדְלָקִים = allumées (hof'al) / לְזֵכֶר = en mémoire de","t":"Jour du Souvenir"},{"h":"בָּעֶבֶר הָאוֹתִיּוֹת נִכְתְּבוּ בְּאֶמְצַע הַמִּלָּה.","f":"Autrefois les lettres s'écrivaient au milieu du mot.","i":"בָּעֶבֶר = autrefois / אוֹתִיּוֹת = lettres / בְּאֶמְצַע = au milieu de","t":"Lettres"},{"h":"בֶּן גְּבִיר אָמַר כִּי הַשְּׂמֹאל מְסֻכָּן.","f":"Ben Gvir a dit que la gauche est dangereuse.","i":"בֶּן גְּבִיר = Ben Gvir / שְּׂמֹאל = gauche / מְסֻכָּן = dangereux","t":"Politique"},{"h":"הַפֹּעַל מְסַכִּים עִם הַשֵּׁם בְּגוּף וּמִסְפָּר.","f":"Le verbe s'accorde avec le nom en personne et en nombre.","i":"פֹּעַל = verbe / מְסַכִּים = s'accorde / גּוּף = personne / מִסְפָּר = nombre","t":"Grammaire"}]},{"id":2,"heb":"סֵרִיָּה ב׳","titre":"Thèmes variés II","phrases":[{"h":"הַכֹּהֵן הִתְוַדָּה עַל חַטֹּאוֹת הָעָם.","f":"Le prêtre a confessé les fautes du peuple.","i":"כֹּהֵן = prêtre / הִתְוַדָּה = a confessé (hitpa'el) / חַטֹּאוֹת = fautes","t":"Aharei Mot"},{"h":"הַפֹּעַל כָּתַב הוּא עָבָר קַל זָכָר.","f":"Le verbe כָּתַב est passé qal masculin.","i":"עָבָר = passé / קַל = binyan qal / זָכָר = masculin","t":"Grammaire"},{"h":"הַפַּרְשָׁן הֵבִיא רְאָיָה מִן הַתַּלְמוּד.","f":"Le commentateur a apporté une preuve du Talmud.","i":"פַּרְשָׁן = commentateur (Rachi) / הֵבִיא = a apporté / רְאָיָה = preuve","t":"Mots de Rachi"},{"h":"הַדֻּבָּר אָמַר כִּי הַמַּצָּב מִשְׁתַּפֵּר.","f":"Le porte-parole a dit que la situation s'améliore.","i":"דֻּבָּר = porte-parole (pu'al) / מִשְׁתַּפֵּר = s'améliore (hitpa'el)","t":"Presse"},{"h":"לֹא תִּקֹּם וְלֹא תִּטֹּר עַל בְּנֵי עַמֶּךָ.","f":"Tu ne te vengeras pas et tu ne garderas pas rancune.","i":"תִּקֹּם = tu te vengeras / תִּטֹּר = tu garderas rancune / בְּנֵי עַמֶּךָ = les fils de ton peuple","t":"Kedochim"},{"h":"הָאָלֶף-בֵּית הָעִבְרִי מְכִיל עֶשְׂרִים וּשְׁתַּיִם אוֹתִיּוֹת.","f":"L'alphabet hébreu contient vingt et deux lettres.","i":"אָלֶף-בֵּית = alphabet / מְכִיל = contient / עֶשְׂרִים וּשְׁתַּיִם = vingt-deux","t":"Alphabet"},{"h":"הַמֶּמְשָׁלָה צְרִיכָה רוֹב שֶׁל שִׁשִּׁים וְאֶחָד מָנְדָטִים.","f":"Le gouvernement a besoin d'une majorité de 61 mandats.","i":"מֶּמְשָׁלָה = gouvernement / רוֹב = majorité / מָנְדָטִים = mandats","t":"Politique"},{"h":"בְּיוֹם הַזִּכָּרוֹן עוֹמְדִים בְּדוֹם לְדַקָּה שְׁתַּיִם.","f":"Le jour du souvenir on se tient en silence deux minutes.","i":"יוֹם הַזִּכָּרוֹן = jour du souvenir / עוֹמְדִים בְּדוֹם = on se tient en silence / דַּקָּה = minute","t":"Jour du Souvenir"},{"h":"הַסִּיּוֹמֶת וֹת- מְסַמֶּנֶת רַבִּים נְקֵבָה.","f":"La terminaison -ות indique le pluriel féminin.","i":"סִּיּוֹמֶת = terminaison / מְסַמֶּנֶת = indique / רַבִּים נְקֵבָה = pluriel féminin","t":"Grammaire"},{"h":"הַמִּלָּה גִּמְגּוּם בָּאָה מֵהַשֹּׁרֶשׁ ג-מ-ג.","f":"Le mot bégaiement vient de la racine g-m-g.","i":"גִּמְגּוּם = bégaiement (Rachi, racine redoublée) / בָּאָה מֵ = vient de","t":"Mots de Rachi"},{"h":"לֹא תֹאכְלוּ אֶת הַדָּם עַל הַבָּשָׂר.","f":"Vous ne mangerez pas le sang avec la viande.","i":"תֹאכְלוּ = vous mangerez / הַדָּם = le sang / הַבָּשָׂר = la viande","t":"Torah"},{"h":"שַׂר הַבִּטָּחוֹן הוֹדִיעַ עַל מִבְצָע חָדָשׁ.","f":"Le ministre de la défense a annoncé une nouvelle opération.","i":"שַׂר הַבִּטָּחוֹן = ministre de la défense / הוֹדִיעַ = a annoncé / מִבְצָע = opération","t":"Presse"},{"h":"אַחֲרֵי הַטְּבִילָה הָאִישׁ הוּא טָהוֹר.","f":"Après l'immersion l'homme est pur.","i":"אַחֲרֵי = après / טְּבִילָה = immersion / הָאִישׁ = l'homme / טָהוֹר = pur","t":"Pureté"},{"h":"הַנִּיקּוּד עוֹזֵר לִקְרֹא אֶת הַטֶּקְסְט הָעַתִּיק.","f":"La vocalisation aide à lire le texte ancien.","i":"נִּיקּוּד = vocalisation / עוֹזֵר = aide / לִקְרֹא = à lire / עַתִּיק = ancien","t":"Grammaire"}]},{"id":3,"heb":"סֵרִיָּה ג׳","titre":"Politique & Actualité","phrases":[{"h":"הַקּוֹאַלִיצְיָה לֹא הָצְלִיחָה לְהַגִּיעַ לְהֶסְכֵּם.","f":"La coalition n'a pas réussi à parvenir à un accord.","i":"קּוֹאַלִיצְיָה = coalition / הֶסְכֵּם = accord / לֹא הָצְלִיחָה = n'a pas réussi","t":"Politique"},{"h":"שַׂר הָאוֹצָר הוֹדִיעַ עַל תַּקְצִיב חָדָשׁ לַשָּׁנָה הַבָּאָה.","f":"Le ministre des Finances a annoncé un nouveau budget pour l'année prochaine.","i":"שַׂר הָאוֹצָר = ministre des Finances / תַּקְצִיב = budget / שָּׁנָה הַבָּאָה = l'année prochaine","t":"Politique"},{"h":"הַבְּחִירוֹת יִתְקַיְּמוּ בְּחֹדֶשׁ נוֹבֶמְבֶּר הַקָּרוֹב.","f":"Les élections auront lieu le mois de novembre prochain.","i":"בְּחִירוֹת = élections / יִתְקַיְּמוּ = auront lieu / בְּחֹדֶשׁ = dans le mois de","t":"Politique"},{"h":"רֹאשׁ הַמֶּמְשָׁלָה נִפְגַּשׁ עִם שַׂר הַחוּץ שֶׁל אַמֶרִיקָה.","f":"Le Premier ministre a rencontré le secrétaire d'État américain.","i":"רֹאשׁ הַמֶּמְשָׁלָה = Premier ministre / שַׂר הַחוּץ = ministre des Affaires étrangères","t":"Politique"},{"h":"הָעִיתוֹן פִּרְסֵם כָּתָבָה עַל הַמִּשְׁבָּר הַכַּלְכָּלִי.","f":"Le journal a publié un article sur la crise économique.","i":"עִיתוֹן = journal / פִּרְסֵם = a publié / כָּתָבָה = article/reportage / מִשְׁבָּר כַּלְכָּלִי = crise économique","t":"Presse"},{"h":"הַכְּתַב דִּיוַּח מֵהַשֶּׁטַח כִּי הַמַּצָּב שָׁקֵט.","f":"Le correspondant a rapporté du terrain que la situation était calme.","i":"כְּתַב = correspondant / דִּיוַּח = a rapporté / שֶׁטַח = terrain / שָׁקֵט = calme","t":"Presse"},{"h":"הַמִּשְׁפָּחוֹת עָמְדוּ לְיַד קְבָרֵי הַחַיָּלִים בְּשֶׁקֶט.","f":"Les familles se tenaient debout près des tombes des soldats en silence.","i":"מִּשְׁפָּחוֹת = familles / קְבָרֵי = tombes de / בְּשֶׁקֶט = en silence","t":"Jour du Souvenir"}]},{"id":4,"heb":"סֵרִיָּה ד׳","titre":"Torah — Paracha Aharei Mot & Kedochim","phrases":[{"h":"יוֹם הַכִּיפּוּרִים הוּא יוֹם תְּשׁוּבָה וְתַעֲנִית לְכָל יִשְׂרָאֵל.","f":"Yom Kippour est un jour de repentir et de jeûne pour tout Israël.","i":"תְּשׁוּבָה = repentir / תַעֲנִית = jeûne / לְכָל יִשְׂרָאֵל = pour tout Israël","t":"Aharei Mot"},{"h":"אֵין לָבוֹא אֶל הַקֹּדֶשׁ בְּלֹא כַּפָּרָה.","f":"Il est interdit d'entrer dans le sanctuaire sans expiation.","i":"אֵין לָבוֹא = il est interdit d'entrer / הַקֹּדֶשׁ = le sanctuaire / בְּלֹא = sans","t":"Aharei Mot"},{"h":"הַדָּם הוּא הַנֶּפֶשׁ וְלָכֵן אָסוּר לֶאֱכֹל אוֹתוֹ.","f":"Le sang c'est la vie, c'est pourquoi il est interdit d'en manger.","i":"דָּם = sang / נֶּפֶשׁ = âme/vie / אָסוּר = interdit / לֶאֱכֹל = manger","t":"Aharei Mot"},{"h":"כַּבֵּד אֶת אָבִיךָ וְאֶת אִמֶּךָ כִּי כָּךְ צִוָּה הַקָּדוֹשׁ בָּרוּךְ הוּא.","f":"Honore ton père et ta mère car ainsi l'a ordonné le Saint béni soit-il.","i":"כַּבֵּד = honore / כָּךְ צִוָּה = ainsi a ordonné / הַקָּדוֹשׁ בָּרוּךְ הוּא = le Saint béni soit-il","t":"Kedochim"},{"h":"אָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ — זֶה כְּלָל גָּדוֹל בַּתּוֹרָה.","f":"Tu aimeras ton prochain comme toi-même — c'est un grand principe de la Torah.","i":"לְרֵעֲךָ = ton prochain / כָּמוֹךָ = comme toi-même / כְּלָל גָּדוֹל = grand principe","t":"Kedochim"},{"h":"לֹא תַעֲשֶׂה עָוֶל בַּמִּשְׁפָּט.","f":"Tu ne commettras pas d'injustice dans le jugement.","i":"עָוֶל = injustice / מִּשְׁפָּט = jugement","t":"Kedochim"},{"h":"הַמִּקְוֶה טוֹהֵר אֶת הַגּוּף וְאֶת הַנֶּפֶשׁ כְּאֶחָד.","f":"Le mikvé purifie le corps et l'âme ensemble.","i":"מִּקְוֶה = mikvé / טוֹהֵר = purifie / גּוּף = corps / נֶּפֶשׁ = âme / כְּאֶחָד = ensemble","t":"Pureté"},{"h":"הַכֹּהֵן צָרִיךְ לִהְיוֹת טָהוֹר לִפְנֵי עֲבוֹדַת הַמִּקְדָּשׁ.","f":"Le prêtre doit être pur avant le service du Temple.","i":"צָרִיךְ לִהְיוֹת = doit être / טָהוֹר = pur / עֲבוֹדַת = service de","t":"Pureté"}]},{"id":5,"heb":"סֵרִיָּה ה׳","titre":"Rachi — Grammaire & Morphologie","phrases":[{"h":"רַשִׁ״י כָּתַב פֵּרוּשׁוֹ בְּצָרְפַת בַּמֵּאָה הָאַחַת-עֶשְׂרֵה.","f":"Rachi a rédigé son commentaire en France au XIe siècle.","i":"פֵּרוּשׁוֹ = son commentaire / צָרְפַת = France / מֵּאָה = siècle","t":"Rachi"},{"h":"רַבִּים מֵהַפֵּרוּשִׁים שֶׁל רַשִׁ״י מְבוֹסָּסִים עַל מִדְרָשִׁים קְדוּמִים.","f":"Beaucoup des commentaires de Rachi sont fondés sur des midrashim anciens.","i":"מְבוֹסָּסִים = sont fondés / מִדְרָשִׁים = midrashim / קְדוּמִים = anciens","t":"Rachi"},{"h":"הַמִּלָּה כַּעֲסָנוּת מְסַמֶּנֶת אָדָם שֶׁכּוֹעֵס לְעִתִּים קְרוֹבוֹת.","f":"Le mot coléreux désigne quelqu'un qui se met souvent en colère.","i":"כַּעֲסָנוּת = colère/irritabilité / כּוֹעֵס = se met en colère / לְעִתִּים קְרוֹבוֹת = souvent","t":"Rachi"},{"h":"הַמִּלָּה פַּרְדֵּס בָּאָה מִן הַפָּרְסִית וְנִכְנְסָה לְעִבְרִית דֶּרֶךְ רַשִׁ״י.","f":"Le mot verger vient du persan et est entré en hébreu via Rachi.","i":"פַּרְדֵּס = verger/paradis / פָּרְסִית = persan / נִכְנְסָה = est entré(e)","t":"Rachi"},{"h":"בַּבִּנְיָן הִפְעִיל הַפֹּעַל מְבַטֵּא פְּעֻלָּה גּוֹרֶמֶת.","f":"Dans le binyan hif'il le verbe exprime une action causative.","i":"בִּנְיָן הִפְעִיל = binyan hif'il / מְבַטֵּא = exprime / פְּעֻלָּה גּוֹרֶמֶת = action causative","t":"Grammaire"},{"h":"הַשֵּׁם הָעֶצֶם בָּעִבְרִית יָכוֹל לִהְיוֹת זָכָר אוֹ נְקֵבָה.","f":"Le nom en hébreu peut être masculin ou féminin.","i":"שֵּׁם הָעֶצֶם = nom commun / זָכָר = masculin / נְקֵבָה = féminin","t":"Grammaire"},{"h":"צוּרַת הַסְּמִיכוּת מְשַׁנָּה לְעִתִּים אֶת הֲגִיַּת הַמִּלָּה.","f":"La forme du statut construit change parfois la prononciation du mot.","i":"צוּרַת הַסְּמִיכוּת = statut construit / מְשַׁנָּה = change / הֲגִיַּת = prononciation de","t":"Grammaire"},{"h":"הַגּוּף הָרִאשׁוֹן בְּרַבִּים הוּא 'אֲנַחְנוּ'.","f":"La première personne du pluriel est 'nous' (anakhnou).","i":"גּוּף הָרִאשׁוֹן = première personne / בְּרַבִּים = au pluriel","t":"Grammaire"}]},{"id":6,"heb":"סֵרִיָּה ו׳","titre":"Lettres finales · Vocabulaire · Presse","phrases":[{"h":"הָאוֹת מֶ\"ם הַסּוֹפִית נִכְתֶּבֶת כְּמֹו סָגוּר בְּסוֹף הַמִּלָּה.","f":"La lettre mem final s'écrit comme une forme fermée en fin de mot.","i":"אוֹת מֶ\"ם = la lettre mem / הַסּוֹפִית = final(e) / סָגוּר = fermé","t":"Lettres finales"},{"h":"חָמֵשׁ אוֹתִיּוֹת בָּאָלֶף-בֵּית מְשַׁנּוֹת צוּרָה בְּסוֹף הַמִּלָּה.","f":"Cinq lettres de l'alphabet changent de forme en fin de mot.","i":"חָמֵשׁ = cinq / מְשַׁנּוֹת צוּרָה = changent de forme / בְּסוֹף = en fin de","t":"Lettres finales"},{"h":"הָאוֹתִיּוֹת הַסּוֹפִיּוֹת הֵן: מֵ\"ם, נוּ\"ן, צָדִי, פֶּ\"א, כָּ\"ף.","f":"Les lettres finales sont : mem, noun, tsadé, pé, kaf.","i":"הֵן = elles sont (ici : ce sont) / מְנַצְּפַ\"ךְ = mnémotechnique pour les cinq lettres","t":"Lettres finales"},{"h":"הַשֹּׁרֶשׁ ק-ד-שׁ מוֹפִיעַ בְּמִלִּים רַבּוֹת כְּמוֹ קָדוֹשׁ, קִדּוּשׁ וּמִקְדָּשׁ.","f":"La racine Q-D-Sh apparaît dans de nombreux mots comme saint, kiddouch et Temple.","i":"מוֹפִיעַ = apparaît / רַבּוֹת = nombreux/ses / כְּמוֹ = comme","t":"Morphologie"},{"h":"הַמַּשְׁמָעוּת שֶׁל שֹׁרֶשׁ ל-מ-ד הִיא לִלְמֹד אוֹ לְלַמֵּד.","f":"Le sens de la racine L-M-D est apprendre ou enseigner.","i":"מַשְׁמָעוּת = sens / לִלְמֹד = apprendre / לְלַמֵּד = enseigner","t":"Morphologie"},{"h":"עִיתוֹנָאִים רַבִּים נָסְעוּ לְגָזָה לִסְקוֹר אֶת הַמַּצָּב.","f":"De nombreux journalistes se sont rendus à Gaza pour couvrir la situation.","i":"עִיתוֹנָאִים = journalistes / נָסְעוּ = se sont rendus / לִסְקוֹר = pour couvrir","t":"Presse"},{"h":"הַרָּדִיוֹ שִׁידֵּר אֶת הַנְּאוּם שֶׁל רֹאשׁ הַמֶּמְשָׁלָה בְּשִׁידּוּר חַי.","f":"La radio a diffusé le discours du Premier ministre en direct.","i":"שִׁידֵּר = a diffusé / שִׁידּוּר חַי = diffusion en direct / נְּאוּם = discours","t":"Presse"}]},{"id":7,"heb":"סֵרִיָּה ז׳","titre":"Vocabulaire religieux & culture","phrases":[{"h":"הַתּוֹרָה נִתְּנָה לְמֹשֶׁה בְּהַר סִינַי לִפְנֵי שְׁלֹשֶׁת אֲלָפִים שָׁנָה.","f":"La Torah a été donnée à Moïse sur le mont Sinaï il y a trois mille ans.","i":"נִתְּנָה = a été donnée / הַר סִינַי = mont Sinaï / לִפְנֵי = il y a / שְׁלֹשֶׁת אֲלָפִים = trois mille","t":"Torah"},{"h":"כָּל שַׁבָּת קוֹרְאִים פָּרָשָׁה אַחַת מֵהַתּוֹרָה בְּבֵית הַכְּנֶסֶת.","f":"Chaque sabbat on lit une paracha de la Torah à la synagogue.","i":"פָּרָשָׁה = paracha (portion hebdomadaire) / כָּל שַׁבָּת = chaque shabbat / בֵּית הַכְּנֶסֶת = synagogue","t":"Torah"},{"h":"קְטֹרֶת הַסַּמִּים הוּקְטְרָה עַל מִזְבַּח הַזָּהָב בְּכָל בֹּקֶר.","f":"L'encens des aromates était brûlé sur l'autel d'or chaque matin.","i":"קְטֹרֶת = encens / הוּקְטְרָה = était brûlée (nif'al) / מִזְבַּח הַזָּהָב = autel d'or","t":"Temple"},{"h":"מְנוֹרַת הַזָּהָב עָמְדָה בְּהֵיכַל הַמִּקְדָּשׁ וְהֵאִירָה אֶת הַקֹּדֶשׁ.","f":"La menora d'or se tenait dans le palais du Temple et éclairait le sanctuaire.","i":"מְנוֹרַת הַזָּהָב = la menora d'or / הֵיכַל = palais/temple / הֵאִירָה = éclairait","t":"Temple"},{"h":"מִצְוַת צְדָקָה מְחַיֶּבֶת אֶת כָּל יְהוּדִי לִתֵּן לְעָנִי.","f":"Le commandement de la charité oblige chaque Juif à donner au pauvre.","i":"מִצְוַת צְדָקָה = commandement de la charité / מְחַיֶּבֶת = oblige / עָנִי = pauvre","t":"Torah"},{"h":"שַׁבַּת שָׁלוֹם — זוֹ בִּרְכַּת הַשַּׁבָּת בֵּין יְהוּדִים.","f":"Shabbat shalom — c'est la bénédiction du shabbat entre Juifs.","i":"שַׁבַּת שָׁלוֹם = shabbat shalom / בִּרְכַּת = bénédiction de / בֵּין = entre","t":"Torah"},{"h":"זִכְרוֹן הַשּׁוֹאָה הוּא חֵלֶק מִן הַזֶּהוּת הַיִּשְׂרְאֵלִית.","f":"La mémoire de la Shoah fait partie de l'identité israélienne.","i":"זִכְרוֹן = mémoire / שּׁוֹאָה = Shoah / זֶּהוּת = identité / חֵלֶק מִן = fait partie de","t":"Souvenir"}]},{"id":8,"heb":"סֵרִיָּה ח׳","titre":"Grammaire avancée · Textes bibliques","phrases":[{"h":"בְּבִנְיַן הִתְפַּעֵל הַפֹּעַל מְתָאֵר פְּעֻלָּה שֶׁהַנּוֹשֵׂא עוֹשֶׂה לְעַצְמוֹ.","f":"Dans le binyan hitpa'el le verbe décrit une action que le sujet fait à lui-même.","i":"מְתָאֵר = décrit / הַנּוֹשֵׂא = le sujet / לְעַצְמוֹ = à lui-même","t":"Grammaire"},{"h":"הַנִּיקּוּד הַטְּבֶרְיָנִי פֻּתַּח בְּטְבֶרְיָה בְּסָבִיב הַמֵּאָה הַשְּׁמִינִית.","f":"La vocalisation tibérienne a été développée à Tibériade vers le VIIIe siècle.","i":"נִּיקּוּד טְּבֶרְיָנִי = vocalisation tibérienne / פֻּתַּח = a été développée / טְבֶרְיָה = Tibériade","t":"Grammaire"},{"h":"בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ.","f":"Au commencement Dieu créa les cieux et la terre.","i":"בְּרֵאשִׁית = au commencement / בָּרָא = créa / הַשָּׁמַיִם = les cieux / הָאָרֶץ = la terre","t":"Texte biblique"},{"h":"שְׁמַע יִשְׂרָאֵל יְהוָה אֱלֹהֵינוּ יְהוָה אֶחָד.","f":"Écoute Israël, l'Éternel est notre Dieu, l'Éternel est Un.","i":"שְׁמַע = écoute / אֱלֹהֵינוּ = notre Dieu / אֶחָד = un","t":"Texte biblique"},{"h":"צֶדֶק צֶדֶק תִּרְדֹּף לְמַעַן תִּחְיֶה.","f":"Justice, justice tu poursuivras afin que tu vives.","i":"צֶדֶק = justice / תִּרְדֹּף = tu poursuivras / לְמַעַן = afin que / תִּחְיֶה = tu vives","t":"Texte biblique"},{"h":"רַשִׁ״י הִשְׁתַּמֵּשׁ בִּלְשׁוֹן עַמָּמִית כְּדֵי שֶׁהָעָם יָבִין אֶת הַתּוֹרָה.","f":"Rachi a utilisé un langage populaire afin que le peuple comprenne la Torah.","i":"הִשְׁתַּמֵּשׁ = a utilisé / לְשׁוֹן עַמָּמִית = langage populaire / כְּדֵי שֶׁ = afin que","t":"Rachi"},{"h":"בְּנִיתּוּחַ מוֹרְפוֹלוֹגִי מְפָרְקִים אֶת הַמִּלָּה לְשֹׁרֶשׁ, לְבִּנְיָן וּלְסִיּוֹמֶת.","f":"En analyse morphologique on décompose le mot en racine, binyan et terminaison.","i":"מְפָרְקִים = on décompose / לְשֹׁרֶשׁ = en racine / לְבִּנְיָן = en binyan / לְסִיּוֹמֶת = en terminaison","t":"Morphologie"},{"h":"הַפֹּעַל בְּעִבְרִית מְסַמֵּן זְמַן, גּוּף, מִסְפָּר וּמִין.","f":"Le verbe en hébreu indique le temps, la personne, le nombre et le genre.","i":"מְסַמֵּן = indique / זְמַן = temps / גּוּף = personne / מִסְפָּר = nombre / מִין = genre","t":"Grammaire"}]},{"id":9,"heb":"סֵרִיָּה ט׳","titre":"Phrases libres — thèmes variés","phrases":[{"h":"הַצָּבָא פָּעַל בְּצַפּוֹן הַגְּבוּל כְּדֵי לְמַנֵּעַ חֲדִירוֹת.","f":"L'armée a opéré au nord de la frontière afin d'empêcher les infiltrations.","i":"הַצָּבָא = l'armée / פָּעַל = a opéré / גְּבוּל = frontière / לְמַנֵּעַ = empêcher / חֲדִירוֹת = infiltrations","t":"Politique"},{"h":"הַסְּפִינָה עָגְנָה בְּנָמֵל חֵיפָה אַחֲרֵי מַסָּע אָרֹךְ.","f":"Le navire a accosté au port de Haïfa après un long voyage.","i":"סְּפִינָה = navire / עָגְנָה = a accosté / נָמֵל = port / מַסָּע = voyage / אָרֹךְ = long","t":"Presse"},{"h":"הַתַּלְמִיד חָכָם לוֹמֵד תּוֹרָה בְּכָל יוֹם וּמְלַמֵּד אֶת תַּלְמִידָיו.","f":"Le sage apprend la Torah chaque jour et enseigne à ses élèves.","i":"תַּלְמִיד חָכָם = sage (litt. disciple savant) / לוֹמֵד = apprend / מְלַמֵּד = enseigne","t":"Torah"},{"h":"הַמִּלָּה שָׁלוֹם יְכוֹלָה לְשַׁמֵּשׁ כִּברָכָה, כִּשְׁאֵלָה וְכִפְרֵידָה.","f":"Le mot shalom peut servir de salutation, de question et d'au revoir.","i":"יְכוֹלָה לְשַׁמֵּשׁ = peut servir / בִּרְכָּה = salutation/bénédiction / פְּרֵידָה = au revoir","t":"Grammaire"},{"h":"הַמִּלָּה טוֹרְדָנִי פֵּירוּשָׁה אָדָם שֶׁמֵּטִיל עַל אֲחֵרִים אֶת טִרְחוֹ.","f":"Le mot importun désigne quelqu'un qui impose son tracas aux autres.","i":"טוֹרְדָנִי = importun / מֵטִיל עַל = impose à / טִרְחוֹ = son tracas","t":"Rachi"},{"h":"יִשְׂרָאֵל זוֹכֵר אֶת חַלָּלֶיהָ בְּכָל שָׁנָה בְּחֹדֶשׁ אִיָּר.","f":"Israël commémore ses soldats tombés chaque année au mois d'Iyar.","i":"זוֹכֵר = commémore / חַלָּלֶיהָ = ses soldats tombés / חֹדֶשׁ אִיָּר = mois d'Iyar","t":"Souvenir"},{"h":"הַסְּכַּם שָׁלוֹם בֵּין שְׁתֵּי הַמְּדִינוֹת נֶחְתַּם לְאַחַר מֶשָּׂא וּמַתָּן אָרֹךְ.","f":"L'accord de paix entre les deux États a été signé après de longues négociations.","i":"הֶסְכֵּם שָׁלוֹם = accord de paix / נֶחְתַּם = a été signé / מֶשָּׂא וּמַתָּן = négociations","t":"Politique"},{"h":"הַנְּבִיאִים תָּמִיד קָרְאוּ אֶת הָעָם לַחֲזוֹר בִּתְשׁוּבָה.","f":"Les prophètes appelaient toujours le peuple à se repentir.","i":"נְּבִיאִים = prophètes / קָרְאוּ = appelaient / לַחֲזוֹר בִּתְשׁוּבָה = à se repentir","t":"Torah"}]},{"id":10,"heb":"סֵרִיָּה י׳","titre":"Vie quotidienne · Famille · Société","phrases":[{"h":"הַמְּדִינָה אַחְרָאִית לְחִינוּךְ כָּל יְלָדֶיהָ.","f":"L'État est responsable de l'éducation de tous ses enfants.","i":"מְּדִינָה = État / אַחְרָאִית = responsable / חִינוּךְ = éducation / יְלָדֶיהָ = ses enfants","t":"Société"},{"h":"הָאָב מְחֻיָּב לְלַמֵּד אֶת בְּנוֹ תּוֹרָה וּמִצְווֹת.","f":"Le père est obligé d'enseigner à son fils la Torah et les commandements.","i":"מְחֻיָּב = obligé / לְלַמֵּד = enseigner / מִצְווֹת = commandements","t":"Famille"},{"h":"הַמִּלָּה בַּיִת בְּסְמִיכוּת הִיא בֵּית כְּמוֹ בֵּית-כְּנֶסֶת.","f":"Le mot maison au statut construit est beit comme dans synagogue.","i":"בַּיִת = maison / בְּסְמִיכוּת = au statut construit / בֵּית-כְּנֶסֶת = synagogue","t":"Grammaire"},{"h":"מִסְפַּר הָעוֹלִים לְיִשְׂרָאֵל גָּדַל בְּשָׁנִים הָאַחֲרוֹנוֹת.","f":"Le nombre d'immigrants en Israël a augmenté ces dernières années.","i":"עוֹלִים = immigrants (olim) / גָּדַל = a augmenté / שָׁנִים הָאַחֲרוֹנוֹת = ces dernières années","t":"Presse"},{"h":"הַמְּדִינָה הוּקְמָה בְּשְׁנַת אַלְפַּיִם שְׁמוֹנֶה מֵאוֹת וְאַרְבָּעִים וּשְׁמוֹנֶה.","f":"L'État a été fondé en mil neuf cent quarante-huit.","i":"הוּקְמָה = a été fondée / שְׁנַת = l'année de / Note: 1948 = תשח en hébreu","t":"Histoire"},{"h":"בְּרִית הַמִּילָה נֶחְגֶּגֶת בַּיּוֹם הַשְּׁמִינִי לְחַיֵּי הַיֶּלֶד.","f":"La circoncision est célébrée le huitième jour de la vie de l'enfant.","i":"בְּרִית הַמִּילָה = circoncision (brit mila) / נֶחְגֶּגֶת = est célébrée / יּוֹם הַשְּׁמִינִי = huitième jour","t":"Famille"},{"h":"כִּנּוּי הַגּוּף שֶׁלָּנוּ בְּעִבְרִית הוּא שֶׁלָּנוּ.","f":"Le pronom possessif de nous en hébreu est shelanu.","i":"כִּנּוּי גּוּף = pronom possessif / שֶׁלָּנוּ = nôtre/de nous","t":"Grammaire"},{"h":"הַהַבְדָּלָה בֵּין בָּשָׂר לַחָלָב הִיא מִצְוָה מִן הַתּוֹרָה.","f":"La séparation entre la viande et le lait est un commandement de la Torah.","i":"הַבְדָּלָה = séparation / בָּשָׂר = viande / חָלָב = lait / מִצְוָה = commandement","t":"Lois alimentaires"}]},{"id":11,"heb":"סֵרִיָּה י\"א","titre":"Verbes — actions & états","phrases":[{"h":"הַיֶּלֶד כָּתַב מִכְתָּב לְסַבְתּוֹ בְּכָל שָׁבוּעַ.","f":"L'enfant écrivait une lettre à sa grand-mère chaque semaine.","i":"כָּתַב = a écrit / מִכְתָּב = lettre / סַבְתּוֹ = sa grand-mère / כָּל שָׁבוּעַ = chaque semaine","t":"Verbes Qal"},{"h":"הַמּוֹרָה לִימְּדָה אֶת הַתַּלְמִידִים שִׁירִים בְּעִבְרִית.","f":"L'enseignante a appris des chansons en hébreu aux élèves.","i":"לִימְּדָה = a enseigné (pi'el fém.) / תַּלְמִידִים = élèves / שִׁירִים = chansons","t":"Verbes Pi'el"},{"h":"הָרוֹפֵא הִסְבִּיר לַחוֹלֶה אֶת הַטִּיפּוּל הַנָּכוֹן.","f":"Le médecin a expliqué au patient le traitement approprié.","i":"רוֹפֵא = médecin / הִסְבִּיר = a expliqué / חוֹלֶה = malade/patient / טִּיפּוּל = traitement","t":"Verbes Hif'il"},{"h":"הַדֶּלֶת נִסְגְּרָה לְפְנֵי שֶׁהִסְפַּקְנוּ לִיכָּנֵס.","f":"La porte s'est fermée avant qu'on ait eu le temps d'entrer.","i":"נִסְגְּרָה = s'est fermée (nif'al) / לִפְנֵי שֶׁ = avant que / הִסְפַּקְנוּ = on a eu le temps","t":"Verbes Nif'al"},{"h":"הַחַיָּלִים הִתְאַמְּנוּ בַּשָּׂדֶה בְּמֶשֶׁךְ שָׁלֹשׁ שָׁנִים.","f":"Les soldats se sont entraînés sur le terrain pendant trois ans.","i":"הִתְאַמְּנוּ = se sont entraînés (hitpa'el) / בַּשָּׂדֶה = sur le terrain / בְּמֶשֶׁךְ = pendant","t":"Verbes Hitpa'el"},{"h":"מֹשֶׁה עָלָה אֶל הַהָר וְקִיבֵּל אֶת הַלּוּחוֹת מֵאֵת אֱלֹהִים.","f":"Moïse est monté sur la montagne et a reçu les tables de Dieu.","i":"עָלָה = est monté / הַהָר = la montagne / קִיבֵּל = a reçu / לּוּחוֹת = tables (de la Loi)","t":"Torah"},{"h":"הַמְּשַׁלֵּחַ שָׁלַח אֶת הַמֶּסֶר בַּלַּיְלָה.","f":"L'expéditeur a envoyé le message dans la nuit.","i":"מְּשַׁלֵּחַ = expéditeur / שָׁלַח = a envoyé / מֶּסֶר = message / בַּלַּיְלָה = dans la nuit","t":"Presse"},{"h":"הַשַּׂר הִתְפַּטֵּר מִמִּשְׂרָדוֹ לְאַחַר הַשַּׁעֲרוּרִיָּה.","f":"Le ministre a démissionné de son ministère après le scandale.","i":"הִתְפַּטֵּר = a démissionné / מִמִּשְׂרָדוֹ = de son ministère / שַּׁעֲרוּרִיָּה = scandale","t":"Politique"}]},{"id":12,"heb":"סֵרִיָּה י\"ב","titre":"Textes bibliques & midrash","phrases":[{"h":"וַיַּרְא אֱלֹהִים אֶת כָּל אֲשֶׁר עָשָׂה וְהִנֵּה טוֹב מְאֹד.","f":"Et Dieu vit tout ce qu'il avait fait et voici c'était très bon.","i":"וַיַּרְא = et il vit (vav conversif) / אֲשֶׁר = ce que / וְהִנֵּה = et voici / טוֹב מְאֹד = très bon","t":"Texte biblique"},{"h":"אָנֹכִי יְהוָה אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם.","f":"Je suis l'Éternel ton Dieu qui t'ai fait sortir du pays d'Égypte.","i":"אָנֹכִי = je suis / הוֹצֵאתִיךָ = je t'ai fait sortir / מִצְרַיִם = Égypte","t":"Texte biblique"},{"h":"כָּל הַמְקַיֵּם נֶפֶשׁ אַחַת מַעֲלֶה עָלָיו הַכָּתוּב כְּאִלּוּ קִיֵּם עוֹלָם מָלֵא.","f":"Quiconque sauve une seule âme, l'Écriture lui impute comme s'il avait sauvé un monde entier.","i":"מְקַיֵּם = sauve/accomplit / נֶפֶשׁ = âme / הַכָּתוּב = l'Écriture / עוֹלָם מָלֵא = monde entier","t":"Midrash"},{"h":"יְהוָה רֹעִי לֹא אֶחְסָר.","f":"L'Éternel est mon berger, je ne manquerai de rien.","i":"רֹעִי = mon berger / לֹא אֶחְסָר = je ne manquerai de rien","t":"Psaumes"},{"h":"דֶּרֶךְ אֶרֶץ קָדְמָה לַתּוֹרָה.","f":"Le bon comportement précède la Torah.","i":"דֶּרֶךְ אֶרֶץ = respect/bon comportement / קָדְמָה = précède / לַתּוֹרָה = la Torah","t":"Proverbes"},{"h":"חֲזַק וֶאֱמַץ כִּי אַתָּה תַּנְחִיל אֶת הָעָם הַזֶּה אֶת הָאָרֶץ.","f":"Sois fort et courageux car c'est toi qui feras hériter ce peuple de la terre.","i":"חֲזַק וֶאֱמַץ = sois fort et courageux / תַּנְחִיל = tu feras hériter / הָאָרֶץ = la terre","t":"Texte biblique"},{"h":"רַשִׁ״י מְסַבֵּר אֶת הַפָּסוּק בִּלְשׁוֹן פְּשׁוּטָה וּבְרוּרָה.","f":"Rachi explique le verset en une langue simple et claire.","i":"מְסַבֵּר = explique / פָּסוּק = verset / לְשׁוֹן פְּשׁוּטָה = langue simple / בְּרוּרָה = claire","t":"Rachi"},{"h":"לֹא בַשָּׁמַיִם הִיא וְלֹא מֵעֵבֶר לַיָּם הִיא — כִּי קָרוֹב אֵלֶיךָ הַדָּבָר.","f":"Elle n'est pas dans les cieux et elle n'est pas au-delà de la mer — car la chose t'est proche.","i":"לֹא בַשָּׁמַיִם = pas dans les cieux / מֵעֵבֶר = au-delà / קָרוֹב = proche","t":"Texte biblique"}]},{"id":13,"heb":"סֵרִיָּה י\"ג","titre":"Actualité israélienne — sécurité & diplomatie","phrases":[{"h":"שְׁגָרִיר יִשְׂרָאֵל הוּזְמַן לִמְשָׂרַד הַחוּץ לְהָסָבָר.","f":"L'ambassadeur d'Israël a été convoqué au ministère des Affaires étrangères pour des explications.","i":"שְׁגָרִיר = ambassadeur / הוּזְמַן = a été convoqué (hof'al) / מִשְׂרַד הַחוּץ = ministère des AE","t":"Diplomatie"},{"h":"כּוֹחוֹת הַצָּבָא פָּרְסוּ לְאוֹרֶךְ הַגְּבוּל הַצְּפוֹנִי.","f":"Les forces armées se sont déployées le long de la frontière nord.","i":"כּוֹחוֹת = forces / פָּרְסוּ = se sont déployées / לְאוֹרֶךְ = le long de / צְּפוֹנִי = nord","t":"Sécurité"},{"h":"הָעִיר חֵיפָה קִיבְּלָה אַזְהָרַת טִילִים הַלַּיְלָה.","f":"La ville de Haïfa a reçu une alerte aux missiles cette nuit.","i":"אַזְהָרַת טִילִים = alerte aux missiles / קִיבְּלָה = a reçu / הַלַּיְלָה = cette nuit","t":"Presse"},{"h":"הַאוֹפּוֹזִיצְיָה קָרְאָה לְבַחִינָה מִחָדָשׁ שֶׁל הַמְּדִינִיּוּת.","f":"L'opposition a demandé un réexamen de la politique.","i":"אוֹפּוֹזִיצְיָה = opposition / קָרְאָה לְ = a demandé / בַּחִינָה מִחָדָשׁ = réexamen","t":"Politique"},{"h":"אִירָן הוֹדִיעָה כִּי תַּמְשִׁיךְ בְּתָכְנִיּוֹת הַגַּרְעִין שֶׁלָּהּ.","f":"L'Iran a annoncé qu'il poursuivrait ses programmes nucléaires.","i":"אִירָן = Iran / תַּמְשִׁיךְ = poursuivra / תָּכְנִיּוֹת הַגַּרְעִין = programmes nucléaires","t":"Iran"},{"h":"אַמֶרִיקָה וְיִשְׂרָאֵל חָתְמוּ עַל הֶסְכֵּם הֲגָנָה חָדָשׁ.","f":"Les États-Unis et Israël ont signé un nouvel accord de défense.","i":"חָתְמוּ = ont signé / הֶסְכֵּם הֲגָנָה = accord de défense / חָדָשׁ = nouveau","t":"Diplomatie"},{"h":"שְׁלֹשָׁה חַיָּלִים נֶהֶרְגוּ בִּפְעֻלָּה בְּרָצוּעַת עַזָּה.","f":"Trois soldats ont été tués lors d'une opération dans la bande de Gaza.","i":"נֶהֶרְגוּ = ont été tués / פְּעֻלָּה = opération / רָצוּעַת עַזָּה = bande de Gaza","t":"Presse"},{"h":"הַמַּנְהִיג הוֹרָה לְצַמְצֵם אֶת הַפְּעִילוּת הַצְּבָאִית בַּאֲזוֹר.","f":"Le dirigeant a ordonné de réduire l'activité militaire dans la région.","i":"הוֹרָה = a ordonné / לְצַמְצֵם = réduire / פְּעִילוּת צְּבָאִית = activité militaire / אֲזוֹר = région","t":"Politique"}]},{"id":14,"heb":"סֵרִיָּה י\"ד","titre":"Grammaire avancée — binyanim & syntaxe","phrases":[{"h":"כְּשֶׁשְּׁנֵי עֲצָמוֹת מְחוּבָּרִים בִּסְמִיכוּת, הָרִאשׁוֹן מְאַבֵּד אֶת הַ.","f":"Quand deux noms sont liés en statut construit, le premier perd l'article.","i":"שְׁנֵי = deux / עֲצָמוֹת = noms / מְחוּבָּרִים = liés / מְאַבֵּד = perd / הַ = l'article הַ","t":"Syntaxe"},{"h":"הַסֵּפֶר כֻּתַּב עַל יְדֵי סוֹפֵר מְפוּרְסָם.","f":"Le livre a été écrit par un écrivain célèbre.","i":"כֻּתַּב = a été écrit (pu'al) / עַל יְדֵי = par / סוֹפֵר = écrivain / מְפוּרְסָם = célèbre","t":"Pu'al"},{"h":"הַמִּסְמָךְ הוּעְבַּר לַוַּעֲדָה לְעִיּוּן.","f":"Le document a été transmis au comité pour examen.","i":"הוּעְבַּר = a été transmis (hof'al) / מִּסְמָךְ = document / וַּעֲדָה = comité / עִיּוּן = examen","t":"Hof'al"},{"h":"בְּעִבְרִית מוֹדֶרְנִית יֵשׁ שְׁלֹשָׁה זְמַנִּים: עָבָר, הוֹוֶה וְעָתִיד.","f":"En hébreu moderne il y a trois temps : passé, présent et futur.","i":"שְׁלֹשָׁה זְמַנִּים = trois temps / עָבָר = passé / הוֹוֶה = présent / עָתִיד = futur","t":"Temps"},{"h":"כִּנּוּיֵי הַגּוּף הַנִּפְרָדִים בְּעִבְרִית: אֲנִי, אַתָּה, אַתְּ, הוּא, הִיא.","f":"Les pronoms personnels indépendants en hébreu : ani, ata, at, hou, hi.","i":"כִּנּוּיֵי גּוּף = pronoms personnels / נִּפְרָדִים = indépendants / אֲנִי = je/moi","t":"Pronoms"},{"h":"הַתְּחִילִית מְ- לִפְנֵי הַשֹּׁרֶשׁ יוֹצֶרֶת לְעִתִּים שֵׁם פּוֹעֵל.","f":"Le préfixe מ- devant la racine crée parfois un nom d'agent.","i":"תְּחִילִית = préfixe / יוֹצֶרֶת = crée / שֵׁם פּוֹעֵל = nom d'agent (nom verbal actif)","t":"Morphologie"},{"h":"הַסִּיּוֹמֶת ־וּת יוֹצֶרֶת שֵׁם עֶצֶם מִשְׁנֵי תְּצוּרָה, כְּמוֹ חָכְמָה וְחָכְמוּת.","f":"La terminaison -out crée un nom abstrait de deuxième formation, comme sagesse.","i":"סִּיּוֹמֶת ־וּת = terminaison -out / שֵׁם עֶצֶם מִשְׁנֵי = nom abstrait / חָכְמָה/חָכְמוּת = sagesse","t":"Morphologie"},{"h":"בְּעִבְרִית מִקְרָאִית מְשַׁמְּשִׁים לֹא, אַל, אֵין וּבַל לִשְׁלִילָה.","f":"En hébreu biblique on utilise lo, al, ein et bal pour la négation.","i":"לֹא = non (déclaratif) / אַל = ne pas (défense) / אֵין = il n'y a pas / בַּל = ne... pas (poétique)","t":"Négation"}]},{"id":15,"heb":"סֵרִיָּה ט\"ו","titre":"Culture & identité juive","phrases":[{"h":"בְּחַג הַפֶּסַח אֲנַחְנוּ מְסַפְּרִים אֶת יְצִיאַת מִצְרַיִם.","f":"À Pessah nous racontons l'histoire de la sortie d'Égypte.","i":"חַג הַפֶּסַח = Pessah / מְסַפְּרִים = nous racontons / יְצִיאַת מִצְרַיִם = sortie d'Égypte","t":"Fêtes"},{"h":"בְּיוֹם הַכִּיפּוּרִים אֲנַחְנוּ מְבַקְּשִׁים סְלִיחָה מֵאֱלֹהִים וּמֵאֲנָשִׁים.","f":"À Yom Kippour nous demandons pardon à Dieu et aux hommes.","i":"מְבַקְּשִׁים = nous demandons / סְלִיחָה = pardon/excuse / מֵאֲנָשִׁים = aux hommes","t":"Fêtes"},{"h":"בְּחַג הַסוּכּוֹת בּוֹנִים סֻכָּה וְיוֹשְׁבִים בָּהּ שִׁבְעָה יָמִים.","f":"À Souccot on construit une cabane et on y habite sept jours.","i":"סוּכּוֹת = Souccot / בּוֹנִים = on construit / סֻכָּה = cabane / שִׁבְעָה יָמִים = sept jours","t":"Fêtes"},{"h":"שְׁלֹשׁ פְּעָמִים בְּיוֹם מִתְפַּלֵּל הַיְּהוּדִי שַׁחֲרִית מִנְחָה וּמַעֲרִיב.","f":"Trois fois par jour le Juif prie les prières du matin de l'après-midi et du soir.","i":"שְׁלֹשׁ פְּעָמִים = trois fois / שַׁחֲרִית = matin / מִנְחָה = après-midi / מַעֲרִיב = soir","t":"Prière"},{"h":"הַתַּלְמוּד הוּא הַמָּקוֹר הַמֶּרְכָּזִי שֶׁל הַהֲלָכָה הַיְּהוּדִית.","f":"Le Talmud est la source centrale de la loi juive.","i":"הַתַּלְמוּד = le Talmud / הַמָּקוֹר הַמֶּרְכָּזִי = la source centrale / הֲלָכָה = loi juive","t":"Talmud"},{"h":"הַשָּׂפָה הָעִבְרִית הִיא אֶחָד מֵעַמּוּדֵי הַתֶּוֶךְ שֶׁל הַתְּחִיָּה הַלְּאֻמִּית.","f":"La langue hébraïque est l'un des piliers du renouveau national.","i":"שָּׂפָה = langue / עַמּוּדֵי הַתֶּוֶךְ = piliers / תְּחִיָּה לְּאֻמִּית = renouveau national","t":"Identité"},{"h":"חֲנוּכָּה חָל בַּחֹדֶשׁ כִּסְלֵו וּמַזְכִּיר אֶת נֵס הַנֵּרוֹת.","f":"Hanoukka tombe au mois de Kislev et rappelle le miracle des lumières.","i":"חֲנוּכָּה = Hanoukka / כִּסְלֵו = Kislev (mois hébreu) / מַזְכִּיר = rappelle / נֵס = miracle","t":"Fêtes"},{"h":"הַחֶבְרָה הַיִּשְׂרְאֵלִית מוּרְכֶּבֶת מְקַהִלּוֹת רַבּוֹת וּמְגוּוָּנוֹת.","f":"La société israélienne est composée de nombreuses communautés diverses.","i":"הַחֶבְרָה = la société / מוּרְכֶּבֶת = est composée / קְהִלּוֹת = communautés / מְגוּוָּנוֹת = diverses","t":"Société"}]}]</script>
