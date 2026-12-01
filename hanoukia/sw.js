@@ -1,6 +1,6 @@
 // Hanoukia : fonctionne sans Internet une fois ouverte une première fois.
 // Changer VERSION à chaque nouvelle mise en ligne pour que les appareils se mettent à jour.
-var VERSION = 'hanoukia-v1';
+var VERSION = 'hanoukia-v2';
 var FICHIERS = ['./hanoukia.html', './manifest.webmanifest', './icone-180.png', './icone-192.png', './icone-512.png'];
 
 self.addEventListener('install', function (e) {
