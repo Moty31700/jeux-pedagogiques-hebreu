@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Poème — Fiche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Style « crème » (20 nov. 2026), commun aux fiches rédigées hébreu-zen */
+:root{--bg:#f4f1ea;--carte:#fffdf9;--encre:#1d2430;--doux:#5d6678;--pale:#8a8f9c;--filet:#e7e0d2;
+  --indigo:#33489a;--indigo-doux:#e8ebf7;--creme:#f8eed9;--brun:#9c5c12;
+  --heb:"Frank Ruhl Libre","Noto Serif Hebrew","Arial Hebrew",serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--encre);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:860px;margin:28px auto 60px;padding:36px 40px 28px;background:var(--carte);border:1px solid var(--filet);
+  border-radius:18px;box-shadow:0 1px 2px rgba(40,30,10,.04),0 8px 28px rgba(40,30,10,.06)}
+.head{text-align:center;margin-bottom:10px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brun);margin-bottom:8px}
+.title-he{font-family:var(--heb);direction:rtl;font-weight:700;font-size:2.2rem;line-height:1.3}
+.title-fr{font-weight:600;font-size:1.3rem;color:var(--indigo);margin-top:2px}
+.author{font-style:italic;color:var(--doux);margin-top:4px}
+.rule{height:1px;background:var(--filet);margin:22px 0;max-width:none}
+.rule span{display:none}
+.intro{background:var(--creme);border-radius:12px;padding:18px 22px;margin:8px 0 34px;line-height:1.75}
+.intro .lbl{font-weight:600;color:var(--brun);display:block;margin-bottom:6px;font-size:.95rem}
+.section-title{font-weight:600;font-size:1.3rem;color:var(--indigo);margin:30px 0 2px;padding-bottom:.35em;border-bottom:1px solid var(--filet)}
+.section-sub{color:var(--pale);font-style:italic;font-size:.9rem;margin:6px 0 22px}
+.quatrain{margin:0 0 34px;padding:0 0 30px;border-bottom:1px solid var(--filet)}
+.quatrain:last-of-type{border-bottom:none}
+.q-num{display:inline-block;background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.82rem;
+  padding:2px 12px;border-radius:999px;margin-bottom:12px}
+.verse{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.55rem;line-height:2;font-weight:500;
+  background:#fff;border:1px solid var(--filet);border-radius:12px;padding:18px 22px}
+.gap{height:1.4em}
+.trans{font-style:italic;color:var(--doux);direction:ltr;text-align:left;padding:0 4px}
+.analysis{margin-top:16px;line-height:1.75}
+.analysis .lbl{font-weight:600;color:var(--indigo);display:block;margin-bottom:2px;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.lex-wrap{margin-top:26px}
+table.lex{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--filet);border-radius:12px;overflow:hidden}
+table.lex caption{font-weight:600;font-size:1.3rem;color:var(--indigo);text-align:left;padding:0 0 10px;caption-side:top}
+table.lex th,table.lex td{padding:10px 14px;border-bottom:1px solid var(--filet)}
+table.lex th{background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.85rem;text-align:left}
+table.lex tr:nth-child(even) td{background:#fbf9f4}
+table.lex tr:last-child td{border-bottom:none}
+table.lex td.he{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.3rem;font-weight:500;white-space:nowrap}
+table.lex td.tr{font-style:italic;color:var(--doux)}
+.argot table.lex th{background:var(--creme);color:var(--brun)}
+.copyright{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--filet);text-align:center;font-size:12px;color:var(--doux)}
+.empty{text-align:center;color:var(--pale);padding:60px 20px;font-style:italic}
+.empty .mark{font-size:2rem;color:var(--brun);display:block;margin-bottom:10px}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}.quatrain{page-break-inside:avoid}}
+@media(max-width:600px){.sheet{margin:0;border-radius:0;border:none;padding:24px 16px}.title-he{font-size:1.8rem}.verse{font-size:1.3rem;padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+
+<script>
+/* ===========================================================
+   const JEU = LE CONTRAT rempli par l'IA a chaque poeme.
+   Meme structure que le JEU interactif -> correspondance.
+   (Ici : echantillon pour valider le design.)
+   =========================================================== */
+const JEU = {"titre":"נוסח ההחלטה","auteur":"ynet","youtube":"","shironet":"","mots":[{"heb":"נוֹסַח","translit":"nósaẖ","fr":"libellé, texte, formulation","sens":"nom masculin singulier","racine":"נ-ס-ח","nature":"nom","genre":"masculin","nombre":"singulier","formes":"נוּסְחָה · נוּסָחִים","cat":"noms","emploi":"Désigne la rédaction exacte d’un texte officiel, d’une décision ou d’une loi."},{"heb":"הַחְלָטָה","translit":"haẖlatá","fr":"décision","sens":"nom féminin, schème הַקְטָלָה","racine":"ח-ל-ט","nature":"nom","genre":"féminin","nombre":"singulier","formes":"הַחְלָטוֹת · הֶחְלִיט","cat":"noms","emploi":"Désigne une décision officielle prise par un organe ou un gouvernement."},{"heb":"מַנְדָּט","translit":"mandát","fr":"mandat (cadre de mission)","sens":"nom masculin emprunté (latin, anglais)","racine":"מ-נ-ד-ט","nature":"nom","genre":"masculin","nombre":"singulier","formes":"מַנְדָּטִים · מַנְדָּט הַוַּעֲדָה","cat":"noms","emploi":"Désigne l’étendue des pouvoirs et des tâches confiés à un organe."},{"heb":"וַעֲדַת הַחֲקִירָה","translit":"va‘adát haẖaqirá","fr":"la commission d’enquête","sens":"état construit suivi d’un nom défini","racine":"ו-ע-ד / ח-ק-ר","nature":"expression","genre":"féminin","nombre":"singulier","formes":"וַעֲדוֹת חֲקִירָה · וַעֲדָה","cat":"autre","emploi":"Désigne un organe institué pour enquêter sur un événement ou une affaire publique."},{"heb":"צוּמְצַם","translit":"tsumtsám","fr":"a été réduit, a été restreint","sens":"pu‘al, passé 3e personne du masculin singulier","racine":"צ-מ-צ-מ","nature":"verbe","genre":"masculin","nombre":"singulier","formes":"צִמְצֵם · מְצוּמְצָם","cat":"verbes","emploi":"Exprime la réduction d’un cadre, d’un budget ou d’un périmètre."},{"heb":"סוּגְיָה","translit":"sugyá","fr":"question, sujet, dossier","sens":"nom féminin d’origine araméenne","racine":"ס-ג-י","nature":"nom","genre":"féminin","nombre":"singulier","formes":"סוּגְיוֹת · סוּגְיַת","cat":"noms","emploi":"Désigne un point précis à traiter ou à débattre."},{"heb":"טָעֲנוּ","translit":"ta‘anú","fr":"ils ont soutenu, ils ont affirmé","sens":"pa‘al, passé 3e personne du pluriel","racine":"ט-ע-נ","nature":"verbe","genre":"—","nombre":"pluriel","formes":"טָעַן · יִטְעַן · טַעֲנָה","cat":"verbes","emploi":"Introduit un argument ou une position défendue par des personnes."},{"heb":"לְהַאֲצִיל","translit":"leha’atsíl","fr":"déléguer (des pouvoirs)","sens":"hif‘il, infinitif","racine":"א-צ-ל","nature":"verbe","genre":"—","nombre":"—","formes":"הֶאֱצִיל · יַאֲצִיל · אֲצִילוּת","cat":"verbes","emploi":"S’emploie avec סמכויות pour dire déléguer des compétences à une autre instance."},{"heb":"סַמְכוּת","translit":"samkhút","fr":"autorité, compétence, pouvoir","sens":"nom féminin, suffixe -ut","racine":"ס-מ-ך","nature":"nom","genre":"féminin","nombre":"singulier","formes":"סַמְכוּיוֹת · סוֹמֵךְ","cat":"noms","emploi":"Désigne le pouvoir légal ou la compétence d’un organe ou d’une personne."},{"heb":"הִפְצִירוּ","translit":"hiftsirú","fr":"ils ont instamment demandé, ils ont pressé","sens":"hif‘il, passé 3e personne du pluriel","racine":"פ-צ-ר","nature":"verbe","genre":"—","nombre":"pluriel","formes":"הִפְצִיר · יַפְצִיר · הַפְצָרָה","cat":"verbes","emploi":"Exprime une demande insistante, avec la préposition ב- devant la personne sollicitée."},{"heb":"לְהִיוָועֵץ","translit":"lehiva‘éts","fr":"se concerter, prendre conseil","sens":"nif‘al, infinitif","racine":"י-ע-ץ","nature":"verbe","genre":"—","nombre":"—","formes":"נוֹעַץ · יִוָּעֵץ · יוֹעֵץ","cat":"verbes","emploi":"Se construit avec עם pour dire consulter quelqu’un avant de décider."},{"heb":"נָשִׂיא","translit":"nasí","fr":"président","sens":"nom masculin, schème קָטִיל","racine":"נ-ש-א","nature":"nom","genre":"masculin","nombre":"singulier","formes":"נְשִׂיאִים · נְשִׂיאָה · נְשִׂיאוּת","cat":"noms","emploi":"Désigne le président d’un organe ou d’un État ; ici, par ellipse, le président de la Cour suprême."},{"heb":"פְּגִישָׁה","translit":"pegishá","fr":"rencontre, rendez-vous","sens":"nom féminin, schème קְטִילָה","racine":"פ-ג-ש","nature":"nom","genre":"féminin","nombre":"singulier","formes":"פְּגִישׁוֹת · פָּגַשׁ","cat":"noms","emploi":"Désigne une rencontre prévue entre deux personnes ou plus."},{"heb":"שַׁדְּרוּ","translit":"shaddrú","fr":"diffusez, retransmettez","sens":"pi‘el, impératif 2e personne du pluriel","racine":"ש-ד-ר","nature":"verbe","genre":"—","nombre":"pluriel","formes":"שִׁדֵּר · יְשַׁדֵּר · שִׁדּוּר","cat":"verbes","emploi":"Appelle à diffuser publiquement un programme ou un événement."},{"heb":"פְּנִיָיה","translit":"peniyá","fr":"appel, demande, démarche","sens":"nom féminin, schème קְטִילָה","racine":"פ-נ-ה","nature":"nom","genre":"féminin","nombre":"singulier","formes":"פְּנִיוֹת · פָּנָה","cat":"noms","emploi":"Désigne une démarche ou une demande adressée à quelqu’un."}],"phrases":[{"heb":"נוֹסַח הַהַחְלָטָה שׁוּנָּה בְּרֶגַע הָאַחֲרוֹן.","fr":"Le texte de la décision a été modifié à la dernière minute."},{"heb":"נוֹסַח הַהַחְלָטָה","fr":"Le texte de la décision"},{"heb":"הַמַּנְדָּט צוּמְצַם.","fr":"Le mandat a été réduit."},{"heb":"אֵלֶּה הַסּוּגְיוֹת שֶׁוַוַעֲדַת הַחֲקִירָה תִּבְדּוֹק.","fr":"Voici les questions que la commission d’enquête examinera."},{"heb":"הַמַּנְדָּט צוּמְצַם.","fr":"Le mandat a été réduit."},{"heb":"אֵלֶּה הַסּוּגְיוֹת שֶׁוַוַעֲדַת הַחֲקִירָה תִּבְדּוֹק.","fr":"Voici les questions que la commission d’enquête examinera."},{"heb":"בִּישִׁיבָה טָעֲנוּ שָׂרִים שֶׁמַּנְדָּט וַעֲדַת הַחֲקִירָה נוֹגֵעַ בְּנוֹשְׂאִים רַבִּים מִדַּי.","fr":"En séance, des ministres ont soutenu que le mandat de la commission touchait à trop de sujets."},{"heb":"וְקָרְאוּ לְהַאֲצִיל סַמְכוּיוֹת לְמוֹסָדוֹת אֲחֵרִים.","fr":"Et ils ont appelé à déléguer des compétences à d’autres institutions."},{"heb":"וְקָרְאוּ לְהַאֲצִיל סַמְכוּיוֹת לְמוֹסָדוֹת אֲחֵרִים.","fr":"Et ils ont appelé à déléguer des compétences à d’autres institutions."},{"heb":"הֵם הִפְצִירוּ בַּנָּשִׂיא הָעֶלְיוֹן לְהִיוָועֵץ עִם סוֹלְבֶּרְג.","fr":"Ils ont instamment demandé au président de la Cour suprême de se concerter avec Sohlberg."},{"heb":"לְהִיוָועֵץ עִם סוֹלְבֶּרְג וְעִם הֶרְצוֹג","fr":"Se concerter avec Sohlberg et avec Herzog"},{"heb":"הִפְצִירוּ בַּנָּשִׂיא הָעֶלְיוֹן","fr":"Ils ont instamment demandé au président de la Cour suprême"},{"heb":"שֶׁכְּבָר קָבַע אִיתוֹ פְּגִישׁוֹת","fr":"qui a déjà fixé des rencontres avec lui"},{"heb":"שַׁדְּרוּ אֶת הַדִּיוּנִים.","fr":"Retransmettez les débats."},{"heb":"פְּנִיָיה לְאֵיזֶנְקוֹט: שַׁדְּרוּ אֶת הַדִּיוּנִים.","fr":"Appel adressé à Eisenkot : retransmettez les débats."}],"quatrains":[{"heb":"נוֹסַח הַהַחְלָטָה. 14.12.26 | ד׳ בְּטֵבֵת הַתְּשַׁפ״ז. נוֹסַח הַהַחְלָטָה שׁוּנָּה בְּרֶגַע הָאַחֲרוֹן, הַמַּנְדָּט צוּמְצַם: אֵלֶּה הַסּוּגְיוֹת שֶׁוַוַעֲדַת הַחֲקִירָה תִּבְדּוֹק.","fr":"Texte de la décision. 14.12.26 | 4 Tevet 5787. Le texte de la décision a été modifié à la dernière minute et le mandat a été réduit : voici les questions que la commission d’enquête examinera.","an":"Ce premier bloc réunit le surtitre, la date (le 14 décembre 2026, 4 Tevet 5787, donnée dans les deux calendriers selon l’usage de la presse) et le titre. Le titre suit le modèle habituel : un constat en deux propositions juxtaposées par une simple virgule (le texte a été modifié, le mandat a été réduit), puis, après les deux-points, la promesse du contenu (אלה הסוגיות…). Le verbe passif (pu‘al) met en avant le changement lui-même et non ses auteurs, ce qui est courant dans un registre neutre mais dramatisant. La locution figée ברגע האחרון signifie à la dernière minute. Le mot נוסח désigne le libellé exact d’un texte officiel. Le verbe צומצם s’emploie volontiers pour la restriction d’un cadre, d’un budget ou d’un périmètre. Dans la relative אלה הסוגיות שוועדת החקירה תבדוק, le relatif שֶׁ est à lui seul l’objet de tבדוק : l’hébreu ne reprend pas l’objet par un pronom. L’abréviation de l’année s’écrit avec les guillemets hébraïques (גרשיים), ici התשפ״ז."},{"heb":"בִּישִׁיבָה טָעֲנוּ שָׂרִים שֶׁמַּנְדָּט וַעֲדַת הַחֲקִירָה לְ-7/10 נוֹגֵעַ בְּנוֹשְׂאִים רַבִּים מִדַּי, וְקָרְאוּ לְהַאֲצִיל סַמְכוּיוֹת לְמוֹסָדוֹת אֲחֵרִים. הֵם הִפְצִירוּ בַּנָּשִׂיא הָעֶלְיוֹן לְהִיוָועֵץ עִם סוֹלְבֶּרְג וְעִם הֶרְצוֹג, שֶׁכְּבָר קָבַע אִיתוֹ פְּגִישׁוֹת.","fr":"En séance, des ministres ont soutenu que le mandat de la commission d’enquête sur le 7 octobre touchait à trop de sujets, et ils ont appelé à déléguer des compétences à d’autres institutions. Ils ont instamment demandé au président de la Cour suprême de se concerter avec Sohlberg et avec Herzog, qui a déjà fixé des rencontres avec lui.","an":"Ce paragraphe rapporte la position des ministres. Le journaliste choisit l’inversion verbe-sujet (טענו שרים), fréquente pour introduire des acteurs sans les nommer, puis la subordonnée en שֶׁ qui expose l’argument : le mandat touche (נוגע ב-) à trop de sujets (רבים מדי). Le sigle ל-7/10 est la manière usuelle de désigner le 7 octobre sans le nommer. La collocation להאציל סמכויות, déléguer des compétences, appartient au vocabulaire administratif, de même que קראו ל- suivi d’un infinitif, qui rend un appel public. Le verbe הפציר ב-… ל-… exprime une insistance appuyée et se construit avec la préposition ב- pour la personne. Le verbe להיוועץ (nif‘al) se construit avec עם et signifie se concerter. L’expression הנשיא העליון est une ellipse pour le président de la Cour suprême. La relative finale est ambiguë : שכבר קבע איתו פגישות se rattache probablement à Herzog, qui aurait déjà fixé des rencontres avec le président de la Cour. Le registre est compact, sans modalisation, et fait alterner verbes d’opinion et d’action."},{"heb":"פְּנִיָיה לְאֵיזֶנְקוֹט: שַׁדְּרוּ אֶת הַדִּיוּנִים.","fr":"Appel adressé à Eisenkot : retransmettez les débats.","an":"Cette dernière ligne est un titre de lien ou de rubrique associé, probablement renvoyant à un autre article. Elle suit un schéma très courant dans la presse en ligne : un groupe nominal, פנייה ל-… (une demande, un appel adressé à…), puis, après les deux-points, le contenu de la demande sous forme d’impératif direct. La nominalisation פנייה est typique des titres, car elle évite de nommer l’auteur de l’appel. L’impératif pluriel שדרו (pi‘el de שידר, diffuser, retransmettre) peut s’adresser à Eisenkot comme représentant d’un groupe, ou par déférence ; il montre aussi que le titre cite l’appel tel quel. Le nom Eisenkot renvoie à Gadi Eisenkot, personnalité publique connue, ancien chef d’état-major : le lecteur israélien comprend immédiatement le contexte. L’expression שידר את הדיונים désigne la diffusion publique des débats de la commission, par exemple en direct à la télévision ou en ligne. Le registre reste journalistique et sobre, avec un ton légèrement injonctif lié au genre du titre."}],"analyse":"Cet extrait de ynet, le site d’information du groupe Yedioth Ahronoth, n’est pas signé : c’est le chapeau et le titre d’un compte rendu d’actualité politique. Il traite de la rédaction finale de la décision créant une commission d’enquête sur le 7 octobre. Le titre annonce une modification de dernière minute qui réduit le mandat, puis le corps du texte rapporte les objections de ministres, qui voulaient confier une partie des sujets à d’autres institutions. L’angle est celui du suspense institutionnel : un texte remanié à la dernière minute, des pressions ministérielles et des contacts entre personnalités publiques. Le registre est celui de la presse écrite israélienne standard, de niveau B2/C2 : phrases nominales et titres elliptiques, vocabulaire institutionnel (מנדט, סמכויות, להיוועץ), verbes de parole à l’inversion verbe-sujet, et peu d’éléments familiers."};
+/* ↑ VIDE en production — l'IA remplit titre/auteur/analyse/quatrains/mots. */
+
+const NIKOUD=/[\u0591-\u05C7]/g;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function br(s){return esc(s).split('\n').join('<br>');}
+
+function render(){
+  const el=document.getElementById('sheet');
+  if(!JEU.quatrains || !JEU.quatrains.length){
+    el.innerHTML='<div class="empty"><span class="mark">✦</span>En attente du poème.<br>La fiche se remplit dès que la leçon est générée.</div>';
+    return;
+  }
+  let h='';
+  h+='<div class="head">';
+  h+='<div class="kicker">Fiche de lecture — presse en hébreu</div>';
+  h+='<div class="title-he">'+esc(JEU.titre||'שיר')+'</div>';
+  if(JEU.auteur) h+='<div class="author">'+esc(JEU.auteur)+'</div>';
+  h+='</div>';
+  h+='<div class="rule"><span>✦</span></div>';
+
+  if(JEU.analyse){
+    h+='<div class="intro"><span class="lbl">Vue d\u2019ensemble</span>'+br(JEU.analyse)+'</div>';
+  }
+
+  h+='<div class="section-title">Le texte, paragraphe par paragraphe</div>';
+  h+='<div class="section-sub">texte · traduction · analyse</div>';
+
+  JEU.quatrains.forEach(function(q,i){
+    h+='<div class="quatrain">';
+    h+='<div class="q-num">Paragraphe '+(i+1)+'</div>';
+    h+='<div class="verse">'+br(q.heb)+'</div>';
+    h+='<div class="gap"></div>';
+    h+='<div class="trans">'+br(q.fr)+'</div>';
+    if(q.an){ h+='<div class="analysis"><span class="lbl">Analyse</span>'+br(q.an)+'</div>'; }
+    h+='</div>';
+  });
+
+  if(JEU.mots && JEU.mots.length){
+    h+='<div class="lex-wrap"><table class="lex"><caption>Lexique</caption>';
+    h+='<tr><th>Hébreu</th><th>Translittération</th><th>Français</th></tr>';
+    JEU.mots.forEach(function(m){
+      h+='<tr><td class="he">'+esc(m.heb||m.h||'')+'</td><td class="tr">'+esc(m.translit||m.t||'')+'</td><td>'+esc(m.fr||m.f||'')+'</td></tr>';
+    });
+    h+='</table></div>';
+  }
+
+  h+='<div class="copyright">© 2026 hebreu-zen — Toutes reproductions interdites et réservées</div>';
+  el.innerHTML=h;
+}
+render();
+</script>
+</body></html>
