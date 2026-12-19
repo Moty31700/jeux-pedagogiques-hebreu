@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Poème — Fiche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Style « crème » (20 nov. 2026), commun aux fiches rédigées hébreu-zen */
+:root{--bg:#f4f1ea;--carte:#fffdf9;--encre:#1d2430;--doux:#5d6678;--pale:#8a8f9c;--filet:#e7e0d2;
+  --indigo:#33489a;--indigo-doux:#e8ebf7;--creme:#f8eed9;--brun:#9c5c12;
+  --heb:"Frank Ruhl Libre","Noto Serif Hebrew","Arial Hebrew",serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--encre);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:860px;margin:28px auto 60px;padding:36px 40px 28px;background:var(--carte);border:1px solid var(--filet);
+  border-radius:18px;box-shadow:0 1px 2px rgba(40,30,10,.04),0 8px 28px rgba(40,30,10,.06)}
+.head{text-align:center;margin-bottom:10px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brun);margin-bottom:8px}
+.title-he{font-family:var(--heb);direction:rtl;font-weight:700;font-size:2.2rem;line-height:1.3}
+.title-fr{font-weight:600;font-size:1.3rem;color:var(--indigo);margin-top:2px}
+.author{font-style:italic;color:var(--doux);margin-top:4px}
+.rule{height:1px;background:var(--filet);margin:22px 0;max-width:none}
+.rule span{display:none}
+.intro{background:var(--creme);border-radius:12px;padding:18px 22px;margin:8px 0 34px;line-height:1.75}
+.intro .lbl{font-weight:600;color:var(--brun);display:block;margin-bottom:6px;font-size:.95rem}
+.section-title{font-weight:600;font-size:1.3rem;color:var(--indigo);margin:30px 0 2px;padding-bottom:.35em;border-bottom:1px solid var(--filet)}
+.section-sub{color:var(--pale);font-style:italic;font-size:.9rem;margin:6px 0 22px}
+.quatrain{margin:0 0 34px;padding:0 0 30px;border-bottom:1px solid var(--filet)}
+.quatrain:last-of-type{border-bottom:none}
+.q-num{display:inline-block;background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.82rem;
+  padding:2px 12px;border-radius:999px;margin-bottom:12px}
+.verse{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.55rem;line-height:2;font-weight:500;
+  background:#fff;border:1px solid var(--filet);border-radius:12px;padding:18px 22px}
+.gap{height:1.4em}
+.trans{font-style:italic;color:var(--doux);direction:ltr;text-align:left;padding:0 4px}
+.analysis{margin-top:16px;line-height:1.75}
+.analysis .lbl{font-weight:600;color:var(--indigo);display:block;margin-bottom:2px;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.lex-wrap{margin-top:26px}
+table.lex{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--filet);border-radius:12px;overflow:hidden}
+table.lex caption{font-weight:600;font-size:1.3rem;color:var(--indigo);text-align:left;padding:0 0 10px;caption-side:top}
+table.lex th,table.lex td{padding:10px 14px;border-bottom:1px solid var(--filet)}
+table.lex th{background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.85rem;text-align:left}
+table.lex tr:nth-child(even) td{background:#fbf9f4}
+table.lex tr:last-child td{border-bottom:none}
+table.lex td.he{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.3rem;font-weight:500;white-space:nowrap}
+table.lex td.tr{font-style:italic;color:var(--doux)}
+.argot table.lex th{background:var(--creme);color:var(--brun)}
+.copyright{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--filet);text-align:center;font-size:12px;color:var(--doux)}
+.empty{text-align:center;color:var(--pale);padding:60px 20px;font-style:italic}
+.empty .mark{font-size:2rem;color:var(--brun);display:block;margin-bottom:10px}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}.quatrain{page-break-inside:avoid}}
+@media(max-width:600px){.sheet{margin:0;border-radius:0;border:none;padding:24px 16px}.title-he{font-size:1.8rem}.verse{font-size:1.3rem;padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+
+<script>
+/* ===========================================================
+   const JEU = LE CONTRAT rempli par l'IA a chaque poeme.
+   Meme structure que le JEU interactif -> correspondance.
+   (Ici : echantillon pour valider le design.)
+   =========================================================== */
+const JEU = {"titre":"Abraham","auteur":"Lettre","youtube":"","shironet":"","mots":[{"heb":"מְבַשֵּׂר","translit":"mevassér","fr":"messager, porteur de nouvelles","sens":"participe piel substantivé","racine":"ב-ש-ר","nature":"nom","genre":"masculin","nombre":"singulier","formes":"מְבַשֶּׂרֶת · מְבַשְּׂרִים","cat":"noms","emploi":"Le messager attend sur le seuil avec une nouvelle."},{"heb":"עוֹמֵד","translit":"‘oméd","fr":"se tenir debout, rester","sens":"qal, participe présent","racine":"ע-מ-ד","nature":"verbe","genre":"masculin","nombre":"singulier","formes":"עוֹמֶדֶת · עָמַד · לַעֲמוֹד","cat":"verbes","emploi":"Il se tient debout devant la maison."},{"heb":"דֶּלֶת","translit":"délet","fr":"porte","sens":"nom ségolé","racine":"ד-ל-ת","nature":"nom","genre":"féminin","nombre":"singulier","formes":"דְּלָתוֹת · דַּלְתוֹ","cat":"noms","emploi":"Quelqu'un frappe à la porte."},{"heb":"מִלָּה","translit":"milla","fr":"mot, parole","sens":"nom féminin en -a","racine":"מ-ל-ל","nature":"nom","genre":"féminin","nombre":"singulier","formes":"מִלִּים · מִלַּת","cat":"noms","emploi":"Elle a dit un mot gentil."},{"heb":"פֶּה","translit":"pe","fr":"bouche","sens":"nom irrégulier monosyllabique","racine":"פ-ה","nature":"nom","genre":"masculin","nombre":"singulier","formes":"פִּי · פִּיו","cat":"noms","emploi":"Il a gardé un mot dans la bouche."},{"heb":"נְבַקֵּשׁ","translit":"nevaqqésh","fr":"nous demanderons, nous demandons","sens":"piel, futur 1re pers. pl.","racine":"ב-ק-ש","nature":"verbe","genre":"—","nombre":"pluriel","formes":"לְבַקֵּשׁ · בִּקַּשְׁנוּ · בַּקָּשָׁה","cat":"verbes","emploi":"Nous demanderons de l'aide."},{"heb":"לוּ","translit":"lu","fr":"si seulement, puisse-t-il","sens":"particule optative (suivie du jussif)","racine":"","nature":"conjonction","genre":"—","nombre":"—","formes":"לוּ · לוּלֵי","cat":"autre","emploi":"Lu yehí exprime un souhait."},{"heb":"נַפְשְׁךָ","translit":"nafshekhá","fr":"ton âme, ton être","sens":"néfesh + suffixe 2e pers. m. sg.","racine":"נ-פ-ש","nature":"nom","genre":"féminin","nombre":"singulier","formes":"נֶפֶשׁ · נְפָשׁוֹת · נַפְשִׁי","cat":"noms","emploi":"Ton âme est fatiguée."},{"heb":"פְּרִיחָה","translit":"periẖá","fr":"floraison","sens":"nom d'action en -a","racine":"פ-ר-ח","nature":"nom","genre":"féminin","nombre":"singulier","formes":"פֶּרַח · פְּרִיחוֹת · לִפְרוֹחַ","cat":"noms","emploi":"La floraison commence au printemps."},{"heb":"אָסִיף","translit":"asíf","fr":"moisson, récolte","sens":"nom de forme qatíl","racine":"א-ס-ף","nature":"nom","genre":"masculin","nombre":"singulier","formes":"אָסַף · אֲסִיפָה","cat":"noms","emploi":"La moisson arrive à la fin de l'été."},{"heb":"שְׁכוּנָה","translit":"shekhuná","fr":"quartier","sens":"nom en -ut/-a","racine":"ש-כ-נ","nature":"nom","genre":"féminin","nombre":"singulier","formes":"שְׁכוּנוֹת · שָׁכֵן","cat":"noms","emploi":"Nous habitons un quartier calme."},{"heb":"מוּצֶּלֶת","translit":"mutsélet","fr":"ombragée","sens":"participe passif fém., forme poétique rare","racine":"צ-ל-ל","nature":"adjectif","genre":"féminin","nombre":"singulier","formes":"מוּצָּל · צֵל","cat":"adjectifs","emploi":"La rue ombragée est agréable."},{"heb":"בַּיִת","translit":"bayit","fr":"maison","sens":"nom masculin ségolé","racine":"ב-י-ת","nature":"nom","genre":"masculin","nombre":"singulier","formes":"בָּתִּים · בֵּית","cat":"noms","emploi":"Nous avons une petite maison."},{"heb":"גַּג","translit":"gag","fr":"toit","sens":"nom monosyllabique","racine":"ג-ג-ג","nature":"nom","genre":"masculin","nombre":"singulier","formes":"גַּגּוֹת · גַּגּוֹ","cat":"noms","emploi":"Les chats marchent sur le toit."},{"heb":"אָדוֹם","translit":"adóm","fr":"rouge","sens":"adjectif de couleur","racine":"א-ד-ם","nature":"adjectif","genre":"masculin","nombre":"singulier","formes":"אֲדוּמָּה · אֲדוּמִּים","cat":"adjectifs","emploi":"Le toit est rouge."}],"phrases":[{"heb":"אִם הַמְּבַשֵּׂר עוֹמֵד בַּדֶּלֶת,","fr":"Si le messager se tient à la porte,"},{"heb":"אִם הַמְּבַשֵּׂר עוֹמֵד בַּדֶּלֶת,","fr":"Si le messager se tient à la porte,"},{"heb":"אִם הַמְּבַשֵּׂר עוֹמֵד בַּדֶּלֶת,","fr":"Si le messager se tient à la porte,"},{"heb":"תֵּן מִלָּה טוֹבָה בְּפִיו,","fr":"mets une bonne parole dans sa bouche."},{"heb":"תֵּן מִלָּה טוֹבָה בְּפִיו,","fr":"mets une bonne parole dans sa bouche."},{"heb":"כָּל שֶׁנְּבַקֵּשׁ – לוּ יְהִי!","fr":"Que tout ce que nous demandons se réalise !"},{"heb":"כָּל שֶׁנְּבַקֵּשׁ – לוּ יְהִי!","fr":"Que tout ce que nous demandons se réalise !"},{"heb":"אִם נַפְשְׁךָ לָמוּת שׁוֹאֶלֶת","fr":"Si ton âme demande à mourir"},{"heb":"מִפְּרִיחָה וּמֵאָסִיף,","fr":"après la floraison et après la moisson,"},{"heb":"מִפְּרִיחָה וּמֵאָסִיף,","fr":"après la floraison et après la moisson,"},{"heb":"בְּתוֹךְ שְׁכוּנָה קְטַנָּה מוּצֶּלֶת","fr":"Au sein d'un petit quartier ombragé"},{"heb":"בְּתוֹךְ שְׁכוּנָה קְטַנָּה מוּצֶּלֶת","fr":"Au sein d'un petit quartier ombragé"},{"heb":"בַּיִת קַט עִם גַּג אָדוֹם,","fr":"une petite maison au toit rouge."},{"heb":"בַּיִת קַט עִם גַּג אָדוֹם,","fr":"une petite maison au toit rouge."},{"heb":"בַּיִת קַט עִם גַּג אָדוֹם,","fr":"une petite maison au toit rouge."}],"quatrains":[{"heb":"אִם הַמְּבַשֵּׂר עוֹמֵד בַּדֶּלֶת,\nתֵּן מִלָּה טוֹבָה בְּפִיו,\nכָּל שֶׁנְּבַקֵּשׁ – לוּ יְהִי!\nאִם נַפְשְׁךָ לָמוּת שׁוֹאֶלֶת\nמִפְּרִיחָה וּמֵאָסִיף,\nכָּל שֶׁנְּבַקֵּשׁ – לוּ יְהִי!","fr":"Si le messager se tient à la porte,\nmets une bonne parole dans sa bouche.\nQue tout ce que nous demandons se réalise !\nSi ton âme demande à mourir,\nque ce soit après la floraison et après la moisson.\nQue tout ce que nous demandons se réalise !","an":"La strophe s'ouvre sur deux conditionnelles en אִם. Chacune est suivie d'une demande adressée à un tu indéterminé, qui peut être le destin, Dieu ou un proche. Le messager (מְבַשֵּׂר) est le porteur de nouvelles, et le mot évoque aussi la bonne nouvelle biblique (בְּשׂוֹרָה). Il se tient sur le seuil, lieu d'attente par excellence. L'impératif תֵּן מִלָּה טוֹבָה בְּפִיו rappelle la formule biblique de la parole mise dans la bouche d'un autre (Nombres 23, Deutéronome 18) : on souhaite que la nouvelle soit bonne. Le second mouvement est plus grave. Quand l'âme (נֶפֶשׁ) aspire à la mort, le poème demande qu'elle attende que le cycle soit achevé : מִפְּרִיחָה וּמֵאָסִיף, après la floraison et la récolte. Cette image agricole fait de la mort la conclusion d'une vie féconde. La syntaxe y est elliptique, sans verbe, et le מִ- a une valeur temporelle (à partir de, après). Le refrain כָּל שֶׁנְּבַקֵּשׁ – לוּ יְהִי! combine la particule optative לוּ et le jussif יְהִי, comme dans la Genèse (30, 34). Le nous collectif donne à la prière une dimension communautaire. Le registre est soutenu et sobre.\n"},{"heb":"בְּתוֹךְ שְׁכוּנָה קְטַנָּה מוּצֶּלֶת\nבַּיִת קַט עִם גַּג אָדוֹם,\nכָּל שֶׁנְּבַקֵּשׁ – לוּ יְהִי!","fr":"Au sein d'un petit quartier ombragé,\nune petite maison au toit rouge.\nQue tout ce que nous demandons se réalise !","an":"La seconde strophe, plus courte, donne le contenu concret du vœu. C'est une image nominale, presque un tableau, sans verbe : un petit quartier à l'ombre, puis une maison minuscule coiffée d'un toit rouge. Le vœu consiste donc à demander peu, un bonheur modeste et protégé. La répétition de la petitesse (קְטַנָּה, puis קַט) insiste sur cette humilité. Le second terme est un adjectif poétique et rare. L'ombre (מוּצֶּלֶת) suggère la fraîcheur et l'abri, qui s'opposent à la lumière vive du dehors. La couleur rouge (אָדוֹם) est la seule touche chromatique, et elle donne au toit une chaleur affective. Syntaxiquement, בְּתוֹךְ introduit un cadre emboîté : d'abord le quartier, puis la maison. L'ordre va de l'espace large vers l'espace intime, comme un zoom. Le mot מוּצֶּלֶת rime avec דֶּלֶת et שׁוֹאֶלֶת de la strophe précédente et crée un lien sonore, tandis que אָדוֹם reste hors rime. Le refrain, repris à la fin, scelle le tout comme une prière simple. Le registre reste lyrique et dépouillé.\n"}],"analyse":"L'attribution reste incertaine : le titre Abraham et l'auteur indiqué (Lettre) ne figurent pas dans le texte, et je ne peux pas les confirmer. Le refrain Kol she-nevaqqésh – lu yehí rappelle la chanson hébraïque Lu yehí (1973, attribuée à Naomi Shemer), mais ce rapprochement n'est qu'une hypothèse. Le thème est la prière, ou le vœu : on demande une bonne parole, une mort mûrie par la vie, une petite maison paisible. La forme est faite de deux strophes inégales (6 + 3 vers) aux vers courts à accent libre. Elle comporte un refrain optatif et des rimes féminines en -élet (délet, sho’élet, mutsélet), tandis que le vers 8 reste hors rime. Le registre est littéraire, avec des échos bibliques (lu + jussif, mevassér, la parole mise dans la bouche)."};
+/* ↑ VIDE en production — l'IA remplit titre/auteur/analyse/quatrains/mots. */
+
+const NIKOUD=/[\u0591-\u05C7]/g;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function br(s){return esc(s).split('\n').join('<br>');}
+
+function render(){
+  const el=document.getElementById('sheet');
+  if(!JEU.quatrains || !JEU.quatrains.length){
+    el.innerHTML='<div class="empty"><span class="mark">✦</span>En attente du poème.<br>La fiche se remplit dès que la leçon est générée.</div>';
+    return;
+  }
+  let h='';
+  h+='<div class="head">';
+  h+='<div class="kicker">Fiche de lecture — poésie hébraïque</div>';
+  h+='<div class="title-he">'+esc(JEU.titre||'שיר')+'</div>';
+  if(JEU.auteur) h+='<div class="author">'+esc(JEU.auteur)+'</div>';
+  h+='</div>';
+  h+='<div class="rule"><span>✦</span></div>';
+
+  if(JEU.analyse){
+    h+='<div class="intro"><span class="lbl">Vue d\u2019ensemble</span>'+br(JEU.analyse)+'</div>';
+  }
+
+  h+='<div class="section-title">Le poème, quatrain par quatrain</div>';
+  h+='<div class="section-sub">texte · traduction · analyse</div>';
+
+  JEU.quatrains.forEach(function(q,i){
+    h+='<div class="quatrain">';
+    h+='<div class="q-num">Quatrain '+(i+1)+'</div>';
+    h+='<div class="verse">'+br(q.heb)+'</div>';
+    h+='<div class="gap"></div>';
+    h+='<div class="trans">'+br(q.fr)+'</div>';
+    if(q.an){ h+='<div class="analysis"><span class="lbl">Analyse</span>'+br(q.an)+'</div>'; }
+    h+='</div>';
+  });
+
+  if(JEU.mots && JEU.mots.length){
+    h+='<div class="lex-wrap"><table class="lex"><caption>Lexique</caption>';
+    h+='<tr><th>Hébreu</th><th>Translittération</th><th>Français</th></tr>';
+    JEU.mots.forEach(function(m){
+      h+='<tr><td class="he">'+esc(m.heb||m.h||'')+'</td><td class="tr">'+esc(m.translit||m.t||'')+'</td><td>'+esc(m.fr||m.f||'')+'</td></tr>';
+    });
+    h+='</table></div>';
+  }
+
+  h+='<div class="copyright">© 2026 hebreu-zen — Toutes reproductions interdites et réservées</div>';
+  el.innerHTML=h;
+}
+render();
+</script>
+</body></html>
