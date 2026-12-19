@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Poème — Fiche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Style « crème » (20 nov. 2026), commun aux fiches rédigées hébreu-zen */
+:root{--bg:#f4f1ea;--carte:#fffdf9;--encre:#1d2430;--doux:#5d6678;--pale:#8a8f9c;--filet:#e7e0d2;
+  --indigo:#33489a;--indigo-doux:#e8ebf7;--creme:#f8eed9;--brun:#9c5c12;
+  --heb:"Frank Ruhl Libre","Noto Serif Hebrew","Arial Hebrew",serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--encre);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:860px;margin:28px auto 60px;padding:36px 40px 28px;background:var(--carte);border:1px solid var(--filet);
+  border-radius:18px;box-shadow:0 1px 2px rgba(40,30,10,.04),0 8px 28px rgba(40,30,10,.06)}
+.head{text-align:center;margin-bottom:10px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brun);margin-bottom:8px}
+.title-he{font-family:var(--heb);direction:rtl;font-weight:700;font-size:2.2rem;line-height:1.3}
+.title-fr{font-weight:600;font-size:1.3rem;color:var(--indigo);margin-top:2px}
+.author{font-style:italic;color:var(--doux);margin-top:4px}
+.rule{height:1px;background:var(--filet);margin:22px 0;max-width:none}
+.rule span{display:none}
+.intro{background:var(--creme);border-radius:12px;padding:18px 22px;margin:8px 0 34px;line-height:1.75}
+.intro .lbl{font-weight:600;color:var(--brun);display:block;margin-bottom:6px;font-size:.95rem}
+.section-title{font-weight:600;font-size:1.3rem;color:var(--indigo);margin:30px 0 2px;padding-bottom:.35em;border-bottom:1px solid var(--filet)}
+.section-sub{color:var(--pale);font-style:italic;font-size:.9rem;margin:6px 0 22px}
+.quatrain{margin:0 0 34px;padding:0 0 30px;border-bottom:1px solid var(--filet)}
+.quatrain:last-of-type{border-bottom:none}
+.q-num{display:inline-block;background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.82rem;
+  padding:2px 12px;border-radius:999px;margin-bottom:12px}
+.verse{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.55rem;line-height:2;font-weight:500;
+  background:#fff;border:1px solid var(--filet);border-radius:12px;padding:18px 22px}
+.gap{height:1.4em}
+.trans{font-style:italic;color:var(--doux);direction:ltr;text-align:left;padding:0 4px}
+.analysis{margin-top:16px;line-height:1.75}
+.analysis .lbl{font-weight:600;color:var(--indigo);display:block;margin-bottom:2px;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.lex-wrap{margin-top:26px}
+table.lex{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--filet);border-radius:12px;overflow:hidden}
+table.lex caption{font-weight:600;font-size:1.3rem;color:var(--indigo);text-align:left;padding:0 0 10px;caption-side:top}
+table.lex th,table.lex td{padding:10px 14px;border-bottom:1px solid var(--filet)}
+table.lex th{background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.85rem;text-align:left}
+table.lex tr:nth-child(even) td{background:#fbf9f4}
+table.lex tr:last-child td{border-bottom:none}
+table.lex td.he{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.3rem;font-weight:500;white-space:nowrap}
+table.lex td.tr{font-style:italic;color:var(--doux)}
+.argot table.lex th{background:var(--creme);color:var(--brun)}
+.copyright{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--filet);text-align:center;font-size:12px;color:var(--doux)}
+.empty{text-align:center;color:var(--pale);padding:60px 20px;font-style:italic}
+.empty .mark{font-size:2rem;color:var(--brun);display:block;margin-bottom:10px}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}.quatrain{page-break-inside:avoid}}
+@media(max-width:600px){.sheet{margin:0;border-radius:0;border:none;padding:24px 16px}.title-he{font-size:1.8rem}.verse{font-size:1.3rem;padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+
+<script>
+/* ===========================================================
+   const JEU = LE CONTRAT rempli par l'IA a chaque poeme.
+   Meme structure que le JEU interactif -> correspondance.
+   (Ici : echantillon pour valider le design.)
+   =========================================================== */
+const JEU = {"titre":"Abraham","auteur":"Lettre","youtube":"","shironet":"","mots":[{"heb":"לוּ","translit":"lu","fr":"puisse, si seulement (particule de souhait)","sens":"particule optative ou conditionnelle d’un registre soutenu","racine":"","nature":"conjonction","genre":"—","nombre":"—","formes":"לוּלֵא · לוּ","cat":"autre","emploi":"On emploie lu pour exprimer un souhait difficilement réalisable."},{"heb":"יְהִי","translit":"yehí","fr":"qu’il soit, que cela soit","sens":"jussif (forme courte du futur) de היה, 3e personne masculin singulier, qal","racine":"ה-י-ה","nature":"verbe","genre":"masculin","nombre":"singulier","formes":"יִהְיֶה · הָיָה · תִּהְיֶה","cat":"verbes","emploi":"Yehí or signifie : que la lumière soit."},{"heb":"אָנָּא","translit":"anná","fr":"de grâce, je t’en prie","sens":"interjection de supplication, registre biblique et liturgique","racine":"","nature":"expression","genre":"—","nombre":"—","formes":"אָנָּא · אֲנִי","cat":"autre","emploi":"Anná est employé dans les prières pour implorer."},{"heb":"נְבַקֵּשׁ","translit":"nevaqqésh","fr":"nous demanderons","sens":"futur 1re personne pluriel, pi’el","racine":"ב-ק-ש","nature":"verbe","genre":"—","nombre":"pluriel","formes":"בִּקֵּשׁ · מְבַקֵּשׁ · בַּקָּשָׁה","cat":"verbes","emploi":"Nevaqqésh exprime ici un futur de souhait, non une prédiction."},{"heb":"כָּל","translit":"kol","fr":"tout, tous","sens":"quantificateur, état construit, forme avec kamatz katan","racine":"כ-ל-ל","nature":"nom","genre":"masculin","nombre":"singulier","formes":"כֹּל · כֻּלָּם · כְּלָל","cat":"noms","emploi":"Kol shenevaqqésh signifie : tout ce que nous demanderons."},{"heb":"קוֹל","translit":"qol","fr":"voix, son","sens":"nom masculin singulier, état construit","racine":"ק-ו-ל","nature":"nom","genre":"masculin","nombre":"singulier","formes":"קוֹלוֹת · קוֹלִי · קוֹל קוֹרֵא","cat":"noms","emploi":"Qol shofar désigne le son du cor."},{"heb":"עַנּוֹת","translit":"‘annót","fr":"chants, clameur","sens":"infinitif construit pi’el, employé en nom, d’origine biblique (Exode 32, 18)","racine":"ע-נ-ה","nature":"nom","genre":"féminin","nombre":"pluriel","formes":"עָנָה · עֲנִיָּה · עִנָּה","cat":"noms","emploi":"Qol ‘annót est une expression biblique : le son de chants alternés."},{"heb":"שׁוֹמֵעַ","translit":"shoméa‘","fr":"entendant, j’entends","sens":"participe présent qal, masculin singulier","racine":"ש-מ-ע","nature":"verbe","genre":"masculin","nombre":"singulier","formes":"שָׁמַע · יִשְׁמַע · שְׁמַע","cat":"verbes","emploi":"Aní shoméa‘ signifie : j’entends (ou j’écoute)."},{"heb":"שׁוֹפָר","translit":"shofár","fr":"shofar, corne de bélier","sens":"nom masculin singulier","racine":"ש-פ-ר","nature":"nom","genre":"masculin","nombre":"singulier","formes":"שׁוֹפָרוֹת · שׁוֹפָר · תּוֹקֵעַ בַּשּׁוֹפָר","cat":"noms","emploi":"On sonne du shofar à Roch Hachana."},{"heb":"תּוּפִּים","translit":"tuppím","fr":"tambourins, tambours à main","sens":"nom masculin pluriel (singulier תֹּף)","racine":"ת-פ-ף","nature":"nom","genre":"masculin","nombre":"pluriel","formes":"תֹּף · תּוֹפִים · תִּיפֵּף","cat":"noms","emploi":"Les tambourins accompagnent les danses de fête."},{"heb":"תִּישָּׁמַע","translit":"tishamá‘","fr":"qu’elle soit entendue","sens":"futur (ici optatif) 3e personne féminin singulier, nif’al","racine":"ש-מ-ע","nature":"verbe","genre":"féminin","nombre":"singulier","formes":"נִשְׁמַע · יִישָּׁמַע · נִשְׁמָע","cat":"verbes","emploi":"Le nif’al exprime le passif : être entendu."},{"heb":"בְּתוֹךְ","translit":"betókh","fr":"au milieu de, parmi","sens":"préposition composée be + tokh, suivie d’un complément","racine":"ת-ו-ך","nature":"préposition","genre":"—","nombre":"—","formes":"תּוֹךְ · מִתּוֹךְ · תּוֹכִי","cat":"autre","emploi":"Betókh sert à situer quelque chose à l’intérieur d’un ensemble."},{"heb":"תְּפִילָּה","translit":"tefillá","fr":"prière","sens":"nom féminin singulier","racine":"פ-ל-ל","nature":"nom","genre":"féminin","nombre":"singulier","formes":"תְּפִילּוֹת · הִתְפַּלֵּל · תְּפִילָּתִי","cat":"noms","emploi":"On dit une tefilla pour demander quelque chose à Dieu."},{"heb":"אַחַת","translit":"aẖát","fr":"une (féminin)","sens":"numéral cardinal féminin singulier","racine":"א-ח-ד","nature":"adjectif","genre":"féminin","nombre":"singulier","formes":"אֶחָד · אֲחָדִים · אַחְדּוּת","cat":"adjectifs","emploi":"Aẖat s’accorde avec un nom féminin, comme tefilla."},{"heb":"פֶּה","translit":"pe","fr":"bouche","sens":"nom masculin singulier ; la forme construite et suffixée est פִּי","racine":"פ-ה","nature":"nom","genre":"masculin","nombre":"singulier","formes":"פִּי · פִּיו · פֶּה · פִּיוֹת","cat":"noms","emploi":"Mippí signifie : de ma bouche, de moi."}],"phrases":[{"heb":"לוּ יְהִי, לוּ יְהִי, אָנָּא לוּ יְהִי,","fr":"Que cela soit, que cela soit, de grâce, que cela soit,"},{"heb":"כָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Que tout ce que nous demanderons se réalise !"},{"heb":"לוּ יְהִי, לוּ יְהִי, אָנָּא לוּ יְהִי,","fr":"Que cela soit, que cela soit, de grâce, que cela soit,"},{"heb":"כָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Que tout ce que nous demanderons se réalise !"},{"heb":"בְּתוֹךְ כָּל אֵלֶּה","fr":"parmi tout cela"},{"heb":"קוֹל שׁוֹפָר וְקוֹל תּוּפִּים,","fr":"Le son du shofar et le son des tambourins,"},{"heb":"מַה קוֹל עַנּוֹת אֲנִי שׁוֹמֵעַ?","fr":"Quelle clameur de chants est-ce que j’entends ?"},{"heb":"מַה קוֹל עַנּוֹת אֲנִי שׁוֹמֵעַ?","fr":"Quelle clameur de chants est-ce que j’entends ?"},{"heb":"קוֹל שׁוֹפָר וְקוֹל תּוּפִּים,","fr":"Le son du shofar et le son des tambourins,"},{"heb":"קוֹל שׁוֹפָר וְקוֹל תּוּפִּים,","fr":"Le son du shofar et le son des tambourins,"},{"heb":"לוּ תִּישָּׁמַע בְּתוֹךְ כָּל אֵלֶּה","fr":"Que soit entendue parmi tout cela"},{"heb":"לוּ תִּישָּׁמַע בְּתוֹךְ כָּל אֵלֶּה","fr":"Que soit entendue parmi tout cela"},{"heb":"גַּם תְּפִילָּה אַחַת מִפִּי,","fr":"Une prière aussi, de ma bouche,"},{"heb":"גַּם תְּפִילָּה אַחַת מִפִּי,","fr":"Une prière aussi, de ma bouche,"},{"heb":"גַּם תְּפִילָּה אַחַת מִפִּי,","fr":"Une prière aussi, de ma bouche,"}],"quatrains":[{"heb":"לוּ יְהִי, לוּ יְהִי, אָנָּא לוּ יְהִי,\nכָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Que cela soit, que cela soit, de grâce, que cela soit ! Que tout ce que nous demanderons se réalise !","an":"Le refrain pose d’emblée le mode du poème : l’optatif. Lu est la particule hébraïque du souhait, qui ne se rend en français que par le subjonctif ou par puisse. Elle porte une nuance de réserve : le locuteur sait que rien n’est garanti, et c’est ce qui donne à la prière son humilité. La triple répétition de lu yehi fonctionne comme une incantation, presque comme un mantra. L’interjection anná, d’un registre biblique et soutenu, la fait glisser vers la supplication. Le deuxième vers élargit le souhait à toute demande collective. Le nous (nevaqqésh) fait passer du je au chœur national, et le futur est ici un futur de souhait, non de prédiction. Remarquons que le contenu des demandes reste indéterminé : le poème n’énumère rien, ce qui permet à chaque auditeur d’y mettre son propre deuil et son propre espoir. La syntaxe est minimale, sans verbe conjugué dans la première ligne en dehors du jussif yehi. Le tiret du second vers marque la pause chantée avant le retour du refrain."},{"heb":"מַה קוֹל עַנּוֹת אֲנִי שׁוֹמֵעַ?\nקוֹל שׁוֹפָר וְקוֹל תּוּפִּים,\nכָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Quelle clameur de chants est-ce que j’entends ? Le son du shofar et le son des tambourins. Que tout ce que nous demanderons se réalise !","an":"La strophe s’ouvre sur une question rhétorique qui reprend, presque mot pour mot, Exode 32, 18 : Josué entend de loin la rumeur du camp et la prend pour un cri de guerre, alors que Moïse y reconnaît des chants. Le poème transpose ce passage : ce que le poète entend est ambigu, entre sonneries d’alarme et musique de fête. Le shofar est à la fois appel au combat, instrument de Roch Hachana et de Kippour, et annonce de la délivrance. Les tambourins évoquent la danse de Myriam après la mer Rouge. Le parallélisme qol shofar ve-qol tuppim, avec la répétition de qol, est d’un style biblique. La question à la première personne, aní shoméa‘, installe un témoin individuel au cœur d’une scène collective. Le registre est élevé, mais la phrase reste simple et parlée. Le refrain qui suit transforme l’écoute en souhait : ces sons, quels qu’ils soient, doivent devenir ceux de la joie."},{"heb":"לוּ תִּישָּׁמַע בְּתוֹךְ כָּל אֵלֶּה\nגַּם תְּפִילָּה אַחַת מִפִּי,\nכָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Que soit aussi entendue, parmi tout cela, une prière sortie de ma bouche. Que tout ce que nous demanderons se réalise !","an":"Dans cette dernière strophe, le poète revient à lui-même et formule un souhait très modeste : que sa propre prière soit entendue parmi toutes les rumeurs du monde. Le passif tishamá‘ (niphal) laisse l’agent de l’écoute indéterminé : il s’agit sans doute de Dieu, mais le texte ne le nomme pas, selon une pudeur typique de l’hébreu moderne. L’adverbe gam, aussi, souligne cette humilité : une seule prière, tefilá aẖát, perdue dans la foule des bruits, suffirait. L’expression bétokh kol élle, parmi tout cela, rappelle le contexte de la strophe précédente, celui du shofar et des tambourins. L’image de la bouche (mippí) rend la prière concrète, physique, presque murmurée. On passe ainsi du collectif (nous) à l’individu (ma bouche), puis le refrain réunit à nouveau les deux. Cette construction en entonnoir donne au poème sa dimension intime. Le style est dépouillé, sans métaphore ornementale, ce qui fait la force de la simplicité."}],"analyse":"Le titre indiqué (Abraham) ne correspond pas à ce texte : il s’agit de Lu yehi (« Puisse-t-il en être ainsi »), chanson de Naomi Shemer écrite en 1973, au lendemain de la guerre de Kippour. Elle s’inspire librement de Let It Be des Beatles. Le thème est la prière collective d’un peuple en guerre, qui demande paix et retour des siens sans rien exiger. Il s’y mêle deux échos bibliques : le lu yehi de Laban à Jacob (Genèse 30, 34) et le qol ‘annot du camp d’Israël (Exode 32, 18). La forme est celle d’une chanson populaire en strophes courtes, bâtie sur un refrain répété. Le mètre est syllabo-accentuel et souple, de trois à cinq temps par vers. La rime tient surtout à l’assonance en -i (yehi, mippi). Le registre est sobre, presque liturgique, avec une syntaxe paratactique."};
+/* ↑ VIDE en production — l'IA remplit titre/auteur/analyse/quatrains/mots. */
+
+const NIKOUD=/[\u0591-\u05C7]/g;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function br(s){return esc(s).split('\n').join('<br>');}
+
+function render(){
+  const el=document.getElementById('sheet');
+  if(!JEU.quatrains || !JEU.quatrains.length){
+    el.innerHTML='<div class="empty"><span class="mark">✦</span>En attente du poème.<br>La fiche se remplit dès que la leçon est générée.</div>';
+    return;
+  }
+  let h='';
+  h+='<div class="head">';
+  h+='<div class="kicker">Fiche de lecture — poésie hébraïque</div>';
+  h+='<div class="title-he">'+esc(JEU.titre||'שיר')+'</div>';
+  if(JEU.auteur) h+='<div class="author">'+esc(JEU.auteur)+'</div>';
+  h+='</div>';
+  h+='<div class="rule"><span>✦</span></div>';
+
+  if(JEU.analyse){
+    h+='<div class="intro"><span class="lbl">Vue d\u2019ensemble</span>'+br(JEU.analyse)+'</div>';
+  }
+
+  h+='<div class="section-title">Le poème, quatrain par quatrain</div>';
+  h+='<div class="section-sub">texte · traduction · analyse</div>';
+
+  JEU.quatrains.forEach(function(q,i){
+    h+='<div class="quatrain">';
+    h+='<div class="q-num">Quatrain '+(i+1)+'</div>';
+    h+='<div class="verse">'+br(q.heb)+'</div>';
+    h+='<div class="gap"></div>';
+    h+='<div class="trans">'+br(q.fr)+'</div>';
+    if(q.an){ h+='<div class="analysis"><span class="lbl">Analyse</span>'+br(q.an)+'</div>'; }
+    h+='</div>';
+  });
+
+  if(JEU.mots && JEU.mots.length){
+    h+='<div class="lex-wrap"><table class="lex"><caption>Lexique</caption>';
+    h+='<tr><th>Hébreu</th><th>Translittération</th><th>Français</th></tr>';
+    JEU.mots.forEach(function(m){
+      h+='<tr><td class="he">'+esc(m.heb||m.h||'')+'</td><td class="tr">'+esc(m.translit||m.t||'')+'</td><td>'+esc(m.fr||m.f||'')+'</td></tr>';
+    });
+    h+='</table></div>';
+  }
+
+  h+='<div class="copyright">© 2026 hebreu-zen — Toutes reproductions interdites et réservées</div>';
+  el.innerHTML=h;
+}
+render();
+</script>
+</body></html>
