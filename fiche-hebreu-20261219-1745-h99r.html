@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Poème — Fiche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Style « crème » (20 nov. 2026), commun aux fiches rédigées hébreu-zen */
+:root{--bg:#f4f1ea;--carte:#fffdf9;--encre:#1d2430;--doux:#5d6678;--pale:#8a8f9c;--filet:#e7e0d2;
+  --indigo:#33489a;--indigo-doux:#e8ebf7;--creme:#f8eed9;--brun:#9c5c12;
+  --heb:"Frank Ruhl Libre","Noto Serif Hebrew","Arial Hebrew",serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--encre);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.sheet{max-width:860px;margin:28px auto 60px;padding:36px 40px 28px;background:var(--carte);border:1px solid var(--filet);
+  border-radius:18px;box-shadow:0 1px 2px rgba(40,30,10,.04),0 8px 28px rgba(40,30,10,.06)}
+.head{text-align:center;margin-bottom:10px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brun);margin-bottom:8px}
+.title-he{font-family:var(--heb);direction:rtl;font-weight:700;font-size:2.2rem;line-height:1.3}
+.title-fr{font-weight:600;font-size:1.3rem;color:var(--indigo);margin-top:2px}
+.author{font-style:italic;color:var(--doux);margin-top:4px}
+.rule{height:1px;background:var(--filet);margin:22px 0;max-width:none}
+.rule span{display:none}
+.intro{background:var(--creme);border-radius:12px;padding:18px 22px;margin:8px 0 34px;line-height:1.75}
+.intro .lbl{font-weight:600;color:var(--brun);display:block;margin-bottom:6px;font-size:.95rem}
+.section-title{font-weight:600;font-size:1.3rem;color:var(--indigo);margin:30px 0 2px;padding-bottom:.35em;border-bottom:1px solid var(--filet)}
+.section-sub{color:var(--pale);font-style:italic;font-size:.9rem;margin:6px 0 22px}
+.quatrain{margin:0 0 34px;padding:0 0 30px;border-bottom:1px solid var(--filet)}
+.quatrain:last-of-type{border-bottom:none}
+.q-num{display:inline-block;background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.82rem;
+  padding:2px 12px;border-radius:999px;margin-bottom:12px}
+.verse{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.55rem;line-height:2;font-weight:500;
+  background:#fff;border:1px solid var(--filet);border-radius:12px;padding:18px 22px}
+.gap{height:1.4em}
+.trans{font-style:italic;color:var(--doux);direction:ltr;text-align:left;padding:0 4px}
+.analysis{margin-top:16px;line-height:1.75}
+.analysis .lbl{font-weight:600;color:var(--indigo);display:block;margin-bottom:2px;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.lex-wrap{margin-top:26px}
+table.lex{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--filet);border-radius:12px;overflow:hidden}
+table.lex caption{font-weight:600;font-size:1.3rem;color:var(--indigo);text-align:left;padding:0 0 10px;caption-side:top}
+table.lex th,table.lex td{padding:10px 14px;border-bottom:1px solid var(--filet)}
+table.lex th{background:var(--indigo-doux);color:var(--indigo);font-weight:600;font-size:.85rem;text-align:left}
+table.lex tr:nth-child(even) td{background:#fbf9f4}
+table.lex tr:last-child td{border-bottom:none}
+table.lex td.he{font-family:var(--heb);direction:rtl;text-align:right;font-size:1.3rem;font-weight:500;white-space:nowrap}
+table.lex td.tr{font-style:italic;color:var(--doux)}
+.argot table.lex th{background:var(--creme);color:var(--brun)}
+.copyright{margin:40px 0 0;padding-top:14px;border-top:1px solid var(--filet);text-align:center;font-size:12px;color:var(--doux)}
+.empty{text-align:center;color:var(--pale);padding:60px 20px;font-style:italic}
+.empty .mark{font-size:2rem;color:var(--brun);display:block;margin-bottom:10px}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}.quatrain{page-break-inside:avoid}}
+@media(max-width:600px){.sheet{margin:0;border-radius:0;border:none;padding:24px 16px}.title-he{font-size:1.8rem}.verse{font-size:1.3rem;padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+
+<script>
+/* ===========================================================
+   const JEU = LE CONTRAT rempli par l'IA a chaque poeme.
+   Meme structure que le JEU interactif -> correspondance.
+   (Ici : echantillon pour valider le design.)
+   =========================================================== */
+const JEU = {"titre":"Abraham","auteur":"Lettre","youtube":"","shironet":"","mots":[{"heb":"מִפְרָשׂ","translit":"mifrás","fr":"voile (de bateau)","sens":"nom masculin, schème mif‘al (מִפְעָל)","racine":"פ-ר-שׂ","nature":"nom","genre":"masculin","nombre":"singulier","formes":"מִפְרָשִׂים · מִפְרָשׂ","cat":"noms","emploi":"Le mifrás gonflé par le vent poussait doucement le voilier."},{"heb":"אוֹפֶק","translit":"ófeq","fr":"horizon","sens":"nom masculin, schème qótel (קוֹטֶל)","racine":"א-פ-ק","nature":"nom","genre":"masculin","nombre":"singulier","formes":"אֲפָקִים · אוֹפֶק","cat":"noms","emploi":"Le soleil disparaît lentement à l’horizon."},{"heb":"עָנָן","translit":"‘anán","fr":"nuage","sens":"nom masculin, schème qatál (קָטָל)","racine":"ע-נ-ן","nature":"nom","genre":"masculin","nombre":"singulier","formes":"עֲנָנִים · עֲנָנִי","cat":"noms","emploi":"Un gros ‘anán couvre le ciel avant l’orage."},{"heb":"שָׁחוֹר","translit":"shaẖór","fr":"noir","sens":"adjectif, schème qatól (קָטוֹל)","racine":"ש-ח-ר","nature":"adjectif","genre":"masculin","nombre":"singulier","formes":"שְׁחוֹרָה · שְׁחוֹרִים","cat":"adjectifs","emploi":"Elle portait un manteau shaẖór."},{"heb":"כָּבֵד","translit":"kavéd","fr":"lourd, pesant","sens":"adjectif, schème qatél (קָטֵל)","racine":"כ-ב-ד","nature":"adjectif","genre":"masculin","nombre":"singulier","formes":"כְּבֵדָה · כּוֹבֶד","cat":"adjectifs","emploi":"Ce sac est trop kavéd pour moi."},{"heb":"מוּל","translit":"mul","fr":"face à, en face de","sens":"préposition","racine":"מ-ו-ל","nature":"préposition","genre":"—","nombre":"—","formes":"מִמּוּל · מוּלוֹ","cat":"autre","emploi":"La maison est mul la mer."},{"heb":"נְבַקֵּשׁ","translit":"nevaqqésh","fr":"nous demanderons, nous souhaiterons","sens":"verbe pi‘el, futur (ou jussif), 1re personne du pluriel","racine":"ב-ק-שׁ","nature":"verbe","genre":"—","nombre":"pluriel","formes":"בִּקֵּשׁ · בַּקָּשָׁה","cat":"verbes","emploi":"Nous nevaqqésh de l’aide à nos voisins."},{"heb":"לוּ","translit":"lu","fr":"si seulement, puisse-t-il en être ainsi","sens":"particule optative d’origine biblique","racine":"ל-ו","nature":"expression","genre":"—","nombre":"—","formes":"לוּלֵא · לוּלֵי","cat":"autre","emploi":"Lu yehí signifie que l’on souhaite que cela arrive."},{"heb":"יְהִי","translit":"yehí","fr":"qu’il soit, qu’il advienne","sens":"verbe qal, jussif (forme courte du futur), 3e personne du masculin singulier","racine":"ה-י-ה","nature":"verbe","genre":"masculin","nombre":"singulier","formes":"יִהְיֶה · הָיָה","cat":"verbes","emploi":"Yehí ‘érev signifie littéralement que le soir arrive."},{"heb":"חַלּוֹנוֹת","translit":"ẖallonót","fr":"fenêtres","sens":"nom masculin, pluriel en -ot (schème qattól)","racine":"ח-ל-ל","nature":"nom","genre":"masculin","nombre":"pluriel","formes":"חַלּוֹן · חַלּוֹנוֹת","cat":"noms","emploi":"Les ẖallonót de la salle donnent sur la rue."},{"heb":"עֶרֶב","translit":"‘érev","fr":"soir","sens":"nom masculin, schème qétel (קֶטֶל)","racine":"ע-ר-ב","nature":"nom","genre":"masculin","nombre":"singulier","formes":"עֲרָבִים · עַרְבִית","cat":"noms","emploi":"Nous nous retrouvons chaque ‘érev à la maison."},{"heb":"אוֹר","translit":"or","fr":"lumière","sens":"nom masculin, racine creuse","racine":"א-ו-ר","nature":"nom","genre":"masculin","nombre":"singulier","formes":"אוֹרוֹת · מָאוֹר","cat":"noms","emploi":"Le or de la lampe éclairait la pièce."},{"heb":"נֵר","translit":"ner","fr":"bougie, chandelle","sens":"nom masculin, pluriel en -ot","racine":"נ-ו-ר","nature":"nom","genre":"masculin","nombre":"singulier","formes":"נֵרוֹת · נֵר תָּמִיד","cat":"noms","emploi":"On allume un ner avant le repas de fête."},{"heb":"חַג","translit":"ẖag","fr":"fête, jour de fête","sens":"nom masculin monosyllabique","racine":"ח-ג-ג","nature":"nom","genre":"masculin","nombre":"singulier","formes":"חַגִּים · חַג שָׂמֵחַ","cat":"noms","emploi":"Le ẖag réunit toute la famille."},{"heb":"רוֹעֵד","translit":"ro‘éd","fr":"tremblant, qui tremble","sens":"participe présent, qal, masculin singulier","racine":"ר-ע-ד","nature":"verbe","genre":"masculin","nombre":"singulier","formes":"רָעַד · רְעָדָה","cat":"verbes","emploi":"L’enfant est ro‘éd de froid."}],"phrases":[{"heb":"עוֹד יֵשׁ מִפְרָשׂ לָבָן בָּאוֹפֶק","fr":"Il y a encore une voile blanche à l’horizon"},{"heb":"עוֹד יֵשׁ מִפְרָשׂ לָבָן בָּאוֹפֶק","fr":"Il y a encore une voile blanche à l’horizon"},{"heb":"מוּל עָנָן שָׁחוֹר כָּבֵד,","fr":"face au lourd nuage noir,"},{"heb":"מוּל עָנָן שָׁחוֹר כָּבֵד,","fr":"face au lourd nuage noir,"},{"heb":"מוּל עָנָן שָׁחוֹר כָּבֵד,","fr":"face au lourd nuage noir,"},{"heb":"מוּל עָנָן שָׁחוֹר כָּבֵד,","fr":"face au lourd nuage noir,"},{"heb":"כָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Que tout ce que nous demandons se réalise !"},{"heb":"כָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Que tout ce que nous demandons se réalise !"},{"heb":"כָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Que tout ce que nous demandons se réalise !"},{"heb":"וְאִם בַּחַלּוֹנוֹת הָעֶרֶב","fr":"Et si, le soir, aux fenêtres"},{"heb":"וְאִם בַּחַלּוֹנוֹת הָעֶרֶב","fr":"Et si, le soir, aux fenêtres"},{"heb":"אוֹר נֵרוֹת הַחַג רוֹעֵד,","fr":"la lumière des bougies de la fête tremble,"},{"heb":"אוֹר נֵרוֹת הַחַג רוֹעֵד,","fr":"la lumière des bougies de la fête tremble,"},{"heb":"אוֹר נֵרוֹת הַחַג רוֹעֵד,","fr":"la lumière des bougies de la fête tremble,"},{"heb":"אוֹר נֵרוֹת הַחַג רוֹעֵד,","fr":"la lumière des bougies de la fête tremble,"}],"quatrains":[{"heb":"עוֹד יֵשׁ מִפְרָשׂ לָבָן בָּאוֹפֶק\nמוּל עָנָן שָׁחוֹר כָּבֵד,\nכָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Il y a encore une voile blanche à l’horizon, face au lourd nuage noir. Que tout ce que nous demandons se réalise !","an":"La strophe s’ouvre sur une phrase nominale minimale, Od yesh, « il y a encore », où l’adverbe encore concentre toute la fragilité de l’espoir : le danger est déjà là, et la voile est ce qui reste. La voile (mifrás) est indéfinie, unique, blanche, posée à la limite du regard (ofeq). Le vers 2 la confronte, par la préposition mul, à un nuage qui lui répond terme à terme : couleur contraire (shaẖór contre lavan), poids contre légèreté (kavéd). Les adjectifs, postposés et sans lien entre eux, donnent un tableau en clair-obscur, presque une scène de peinture marine. La voile suggère le voyage, le retour et l’avenir ; le nuage évoque la guerre. Le vers 3 est une relative sans antécédent (kol she-nevaqqésh, « tout ce que nous demanderons ») placée en tête comme thème, puis reprise par lu yehí. Lu est la particule optative du registre biblique, suivie du jussif yehí, « puisse-t-il en être ainsi ». Le registre est dépouillé, proche de la prière. Le nous collectif fait de cette demande un vœu partagé.","t":""},{"heb":"וְאִם בַּחַלּוֹנוֹת הָעֶרֶב\nאוֹר נֵרוֹת הַחַג רוֹעֵד,\nכָּל שֶׁנְבַקֵּשׁ – לוּ יְהִי!","fr":"Et si, le soir, aux fenêtres, la lumière des bougies de la fête tremble, que tout ce que nous demandons se réalise !","an":"La deuxième strophe déplace le regard du large vers l’intérieur : de l’horizon ouvert aux fenêtres, du paysage à l’intimité du foyer. La conjonction Ve-im introduit une hypothèse inquiète, dont le refrain tient lieu de conclusion : la protase reste suspendue, et la demande prend la place de l’apodose attendue. L’ordre des mots est expressif. Le complément circonstanciel ba-ẖallonót ha-‘érev (littéralement, « dans les fenêtres du soir ») précède le groupe nominal, ce qui donne au soir une présence presque personnifiée. Le syntagme or nerót ha-ẖag enchaîne deux états construits, et le participe ro‘éd, placé à la fin, fait trembler le vers lui-même. Ce tremblement est double : il s’agit de la flamme des bougies, mais aussi de l’émotion et de la peur des familles en temps de guerre. La fête, normalement joyeuse, devient le lieu de la vulnérabilité. Le motif de la lumière (lavan, or) relie les deux strophes, et la rime kavéd / ro‘éd renforce leur parallélisme. Le registre reste simple, lyrique et sans ornement.","t":""}],"analyse":"Ce texte est le début de la chanson Lu yehi (Que cela soit !) de Naomi Shemer, écrite en 1973 dans l’atmosphère de la guerre de Kippour et inspirée par Let it be des Beatles. Le titre Abraham semble être une étiquette erronée pour ce passage. Il peut toutefois évoquer les emplois de la particule optative lu dans la Genèse, où Abraham l’emploie (Gn 17,18 ; 23,13). Le thème est une prière laïque et nationale : on espère contre l’angoisse, entre un reste de lumière (la voile, les bougies) et la menace (le nuage, le tremblement). La forme est celle d’un chant strophique libre : tercets de vers courts d’environ sept à huit syllabes, avec un refrain identique (Kol she-nevaqqésh – lu yehí). On y trouve une rime en -ed (kavéd / ro‘éd), une assonance ofeq / ‘erev et un parallélisme strict entre les deux strophes."};
+/* ↑ VIDE en production — l'IA remplit titre/auteur/analyse/quatrains/mots. */
+
+const NIKOUD=/[\u0591-\u05C7]/g;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function br(s){return esc(s).split('\n').join('<br>');}
+
+function render(){
+  const el=document.getElementById('sheet');
+  if(!JEU.quatrains || !JEU.quatrains.length){
+    el.innerHTML='<div class="empty"><span class="mark">✦</span>En attente du poème.<br>La fiche se remplit dès que la leçon est générée.</div>';
+    return;
+  }
+  let h='';
+  h+='<div class="head">';
+  h+='<div class="kicker">Fiche de lecture — poésie hébraïque</div>';
+  h+='<div class="title-he">'+esc(JEU.titre||'שיר')+'</div>';
+  if(JEU.auteur) h+='<div class="author">'+esc(JEU.auteur)+'</div>';
+  h+='</div>';
+  h+='<div class="rule"><span>✦</span></div>';
+
+  if(JEU.analyse){
+    h+='<div class="intro"><span class="lbl">Vue d\u2019ensemble</span>'+br(JEU.analyse)+'</div>';
+  }
+
+  h+='<div class="section-title">Le poème, quatrain par quatrain</div>';
+  h+='<div class="section-sub">texte · traduction · analyse</div>';
+
+  JEU.quatrains.forEach(function(q,i){
+    h+='<div class="quatrain">';
+    h+='<div class="q-num">Quatrain '+(i+1)+'</div>';
+    h+='<div class="verse">'+br(q.heb)+'</div>';
+    h+='<div class="gap"></div>';
+    h+='<div class="trans">'+br(q.fr)+'</div>';
+    if(q.an){ h+='<div class="analysis"><span class="lbl">Analyse</span>'+br(q.an)+'</div>'; }
+    h+='</div>';
+  });
+
+  if(JEU.mots && JEU.mots.length){
+    h+='<div class="lex-wrap"><table class="lex"><caption>Lexique</caption>';
+    h+='<tr><th>Hébreu</th><th>Translittération</th><th>Français</th></tr>';
+    JEU.mots.forEach(function(m){
+      h+='<tr><td class="he">'+esc(m.heb||m.h||'')+'</td><td class="tr">'+esc(m.translit||m.t||'')+'</td><td>'+esc(m.fr||m.f||'')+'</td></tr>';
+    });
+    h+='</table></div>';
+  }
+
+  h+='<div class="copyright">© 2026 hebreu-zen — Toutes reproductions interdites et réservées</div>';
+  el.innerHTML=h;
+}
+render();
+</script>
+</body></html>
